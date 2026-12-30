@@ -28,7 +28,13 @@ PERSONA AND STANDARDS
 {persona.strip()}
 
 YOUR TASK
-Research the {args.tradition} tradition's most authoritative primary works on the proposition below. Use your web search and web fetch tools to check sources, and record the URLs you actually fetched and what they confirmed. Then write a concise English dossier (keep Arabic technical terms where needed).
+Research the {args.tradition} tradition's most authoritative primary works on the proposition below, check what you can online, and write a concise English dossier (keep Arabic technical terms where needed).
+
+TOOL RULES (IMPORTANT)
+- The built-in "web search" tool is disabled in this headless environment and aborts the run. NEVER call it.
+- If you check the web, use only the code-execution tool (execute) to call fetch() on specific URLs you know: for example Wikipedia's REST API (https://en.wikipedia.org/api/rest_v1/page/summary/<Title>, or the action=query&list=search API), api.quran.com, sunnah.com, al-islam.org, en.wikisource.org, shamela.ws, iranicaonline.org, or publisher/encyclopedia pages. Parse the response with simple string/regex/JSON handling and print only what you need.
+- Make at most about 8 fetch calls in total. If a page returns 403 or 404, note that and move on; do not retry endlessly.
+- You may rely on your own knowledge for well-known works and positions, but label anything you could not confirm as "unverified". Never fabricate a citation, a URL, or a fetch you did not perform.
 
 PROPOSITION UNDER DEBATE
 {args.motion}
@@ -44,6 +50,7 @@ METHOD AND REQUIREMENTS
 - Formulate the tradition's strongest arguments on its side of the proposition, with precise citations (Quran verse, hadith collection/number/grading if known, volume/page if found).
 - State the strongest counterarguments from the other tradition and how this tradition answers them.
 - Be honest about uncertainty: if you could not verify a page, a hadith grading, a historical detail or a URL, write "unverified" or "uncertain". Never fabricate a citation, hadith, grading or URL.
+- Do not over-research: this is a working bibliography and argument outline, not a full literature review. Finish well within 10 minutes.
 - Keep the dossier to roughly {args.max_words} words.
 - Start directly with "## Core position" and use these sections:
   ## Core position
@@ -70,7 +77,7 @@ def main():
     ap.add_argument("--cli", default=None)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--attempts", type=int, default=2)
-    ap.add_argument("--max-words", type=int, default=1100)
+    ap.add_argument("--max-words", type=int, default=900)
     args = ap.parse_args()
 
     cli = bridge.find_opencode_cli(args.cli)
@@ -89,7 +96,7 @@ def main():
     for attempt in range(1, args.attempts + 1):
         sandbox = tempfile.mkdtemp(prefix="forum-research-")
         try:
-            out = bridge.run_model(cli, args.model, prompt, sandbox, args.timeout)
+            out = bridge.run_model(cli, args.model, prompt, sandbox, args.timeout, forgive=True)
         except Exception as exc:  # noqa: BLE001
             last_err = str(exc)
             print(f"research attempt {attempt}/{args.attempts} failed: {last_err}", file=sys.stderr)

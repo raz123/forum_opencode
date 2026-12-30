@@ -255,10 +255,12 @@ def choose_candidate(candidates, packet):
 def build_review_prompt(packet, model, failure_note=None, previous=None, allow_tools=False):
     entry = packet.get("entry") or {}
     if allow_tools:
-        access = ("You may use your web search and web fetch tools (for example fetching a cited URL or searching for the work, author and quotation) "
-                  "to check the cited source. Do not modify files or run unrelated commands. Record in \"note\" what you checked and which URLs you used.")
+        access = ("You may use the code-execution tool (execute) with fetch() to retrieve a cited URL or check a source online. "
+                  "Do NOT call the built-in 'web search' tool: it is disabled in this headless runner and aborts the run. "
+                  "Do not modify files or run unrelated commands. Record in \"note\" what you checked and which URLs you actually fetched.")
         confirm = ("If you checked a source online and it supports the claim and citation, answer supports; if the checked source contradicts it, answer contradicts; "
-                   "if online checking was unavailable or inconclusive, answer inconclusive. Never claim to have checked a source you did not check.")
+                   "if online checking was unavailable or inconclusive, answer inconclusive. Never claim to have checked a source you did not check. "
+                   "Relying on your own knowledge without fetching anything is allowed: in that case say so in \"note\" and apply the conservative rule for unverified details.")
     else:
         access = "You have no web access and must not use tools, read or write files, or run commands. Rely only on your own knowledge and be conservative."
         confirm = ("If you could not check page numbers, edition details, hadith gradings or exact quotations, say so in \"note\" and prefer inconclusive "
@@ -328,7 +330,7 @@ Return a corrected single JSON object only.
     return instructions
 
 
-def run_model(cli, model, prompt, sandbox, timeout):
+def run_model(cli, model, prompt, sandbox, timeout, forgive=False):
     proc = subprocess.run(
         [cli, "run", "--archived", "--format", "json", "-m", model, prompt],
         cwd=sandbox,
@@ -337,10 +339,16 @@ def run_model(cli, model, prompt, sandbox, timeout):
         text=True,
         timeout=timeout,
     )
+    text = extract_text_from_events(proc.stdout)
     if proc.returncode != 0:
+        # A trailing tool-permission error can still leave a complete final
+        # answer in the event stream. Callers that opt in (research) may use
+        # that text; debater/reviewer calls stay strict.
+        if forgive and len(text.strip()) >= 500:
+            log(f"opencode run exited {proc.returncode} but produced {len(text)} chars of assistant text; using it")
+            return text
         tail = (proc.stderr or proc.stdout or "")[-800:]
         raise RuntimeError(f"opencode run exited {proc.returncode}: {tail}")
-    text = extract_text_from_events(proc.stdout)
     if not text.strip():
         tail = (proc.stderr or proc.stdout or "")[-800:]
         raise RuntimeError(f"opencode run returned no assistant text: {tail}")
