@@ -252,19 +252,28 @@ def choose_candidate(candidates, packet):
     return best, best_errs or ["no JSON object found in model response"]
 
 
-def build_review_prompt(packet, model, failure_note=None, previous=None):
+def build_review_prompt(packet, model, failure_note=None, previous=None, allow_tools=False):
     entry = packet.get("entry") or {}
+    if allow_tools:
+        access = ("You may use your web search and web fetch tools (for example fetching a cited URL or searching for the work, author and quotation) "
+                  "to check the cited source. Do not modify files or run unrelated commands. Record in \"note\" what you checked and which URLs you used.")
+        confirm = ("If you checked a source online and it supports the claim and citation, answer supports; if the checked source contradicts it, answer contradicts; "
+                   "if online checking was unavailable or inconclusive, answer inconclusive. Never claim to have checked a source you did not check.")
+    else:
+        access = "You have no web access and must not use tools, read or write files, or run commands. Rely only on your own knowledge and be conservative."
+        confirm = ("If you could not check page numbers, edition details, hadith gradings or exact quotations, say so in \"note\" and prefer inconclusive "
+                   "unless the core attribution is a well-known fact you are confident about.")
     instructions = f"""You are the neutral evidence reviewer for a Forum debate (protocol 1.0), running on model {model}.
 You are independent of the FOR and AGAINST debating agents and took no part in the debate.
-You have no web access and must not use tools, read or write files, or run commands. Rely only on your own knowledge and be conservative.
+{access}
 
-Decide whether the cited source actually supports the evidence entry's claim as stated, and whether the citation details are accurate to the best of your knowledge.
+Decide whether the cited source actually supports the evidence entry's claim as stated, and whether the citation details are accurate.
 Outcomes:
 - supports: the claim is a fair, accurate statement of what the cited source says, and the citation correctly identifies it.
 - contradicts: the source does not say this, the claim misstates it, or the citation is demonstrably wrong (wrong work, author, verse, hadith, grading).
-- inconclusive: you cannot reliably verify the claim or citation from your knowledge (for example exact page, edition, hadith number/grading, or you are genuinely unsure).
+- inconclusive: you cannot reliably verify the claim or citation (for example exact page, edition, hadith number/grading, or you are genuinely unsure).
 - unreviewed: you cannot assess it at all.
-If you could not check page numbers, edition details, hadith gradings or exact quotations, say so in "note" and prefer inconclusive unless the core attribution is a well-known fact you are confident about. Never invent a verification you did not perform. Keep "note" to one to four sentences: what you could check, what you found, and what remains unverified. Echo the entry's source reference in "source". Set "reviewer" to "reviewer:{model}".
+{confirm} Never invent a verification you did not perform. Keep "note" to one to four sentences: what you checked, what you found, and what remains unverified. Echo the entry's source reference in "source". Set "reviewer" to "reviewer:{model}".
 Your ENTIRE final answer must be one valid JSON object with this exact shape (no markdown fences, no prose before or after):
 {{"claim_id": "<entry id>", "outcome": "supports|contradicts|inconclusive|unreviewed", "source": "<reference checked>", "note": "<what was checked, found and not verified>", "reviewer": "reviewer:{model}"}}
 """
@@ -281,22 +290,31 @@ Return a corrected single JSON object only.
     return instructions
 
 
-def build_prompt(packet, side, model, failure_note=None, previous=None):
+def build_prompt(packet, side, model, failure_note=None, previous=None, persona=None, dossier=None, allow_tools=False):
     if packet.get("kind") == "evidence_review":
-        return build_review_prompt(packet, model, failure_note, previous)
-    role = {
-        "FOR": "You are the FOR agent (counsel defending the motion).",
-        "AGAINST": "You are the AGAINST agent (counsel challenging the motion).",
-    }.get(side, "You are one of the two debating agents.")
+        return build_review_prompt(packet, model, failure_note, previous, allow_tools)
+    if persona:
+        side_line = "affirm the proposition (FOR)" if side == "FOR" else "challenge the proposition (AGAINST)"
+        role = f"{persona.strip()}\n\nIn this debate you are the {side} agent: {side_line}."
+    else:
+        role = {
+            "FOR": "You are the FOR agent (counsel defending the motion).",
+            "AGAINST": "You are the AGAINST agent (counsel challenging the motion).",
+        }.get(side, "You are one of the two debating agents.")
+    tool_rule = ("You may use read-only tools where needed, but do not modify files." if allow_tools
+                 else "Do not use tools, do not read or write files, and do not run commands.")
     instructions = f"""{role}
 
 You are participating as an autonomous agent in a structured Forum debate (protocol 1.0), running on model {model}.
 The JSON packet below is the complete input the engine gave you. Follow its "response_instructions" exactly.
-Work only from the packet and your own knowledge. Do not use tools, do not read or write files, and do not run commands.
+Work from the packet, your research dossier and your own knowledge. {tool_rule}
 Your ENTIRE final answer must be one valid JSON object matching the requested schema: no markdown fences, no prose before or after it.
 Copy protocol_version, session_id, round/side/evaluator fields exactly from the packet or instructions.
-Be substantive, rigorous and honest: distinguish philosophical argument from empirical evidence, do not fabricate citations, concede valid points, and state uncertainties. Any evidence you submit will be independently reviewed later and may be marked unreviewed.
+Be substantive, rigorous and honest: distinguish philosophical argument from empirical evidence, do not fabricate citations, concede valid points, and state uncertainties. Any evidence you submit will be independently reviewed later and may be marked unreviewed, inconclusive or contradicted.
 """
+    if dossier:
+        instructions += ("\nYOUR RESEARCH DOSSIER (compiled before the debate by your own research pass; treat it as your working notes, not as verified fact, and never invent a citation or locator that is not in it or that you cannot support):\n"
+                         + dossier.strip() + "\n")
     if failure_note:
         instructions += f"""
 Your previous reply could not be accepted: {failure_note}
@@ -349,12 +367,32 @@ def main():
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--side", choices=["FOR", "AGAINST"], default=None)
+    ap.add_argument("--persona-file", default=None, help="text file with the agent persona (e.g. tradition expert); prepended to debater prompts")
+    ap.add_argument("--dossier-file", default=None, help="markdown research dossier for this agent; included in its debater prompts")
+    ap.add_argument("--tools", action="store_true", help="allow read-only/web tools (used for web-checked evidence reviews)")
     args = ap.parse_args()
 
     args.cli = find_opencode_cli(args.cli)
     if not args.cli:
         print("could not find an opencode CLI; pass --cli PATH or set OPENCODE_CLI", file=sys.stderr)
         sys.exit(2)
+
+    persona = None
+    if args.persona_file:
+        try:
+            with open(args.persona_file, encoding="utf-8") as fh:
+                persona = fh.read().strip()
+        except OSError as exc:
+            print(f"could not read --persona-file: {exc}", file=sys.stderr)
+            sys.exit(2)
+    dossier = None
+    if args.dossier_file:
+        try:
+            with open(args.dossier_file, encoding="utf-8") as fh:
+                dossier = fh.read().strip()
+        except OSError as exc:
+            print(f"could not read --dossier-file: {exc}", file=sys.stderr)
+            sys.exit(2)
 
     raw_packet = sys.stdin.read()
     start = raw_packet.find("{")
@@ -377,7 +415,8 @@ def main():
     previous = None
     last_errors = None
     for attempt in range(1, args.attempts + 1):
-        prompt = build_prompt(packet, side, args.model, failure_note, previous)
+        prompt = build_prompt(packet, side, args.model, failure_note, previous,
+                              persona=persona, dossier=dossier, allow_tools=args.tools)
         sandbox = tempfile.mkdtemp(prefix="forum-agent-")
         try:
             text = run_model(args.cli, args.model, prompt, sandbox, args.timeout)
