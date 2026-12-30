@@ -1,7 +1,8 @@
 # Debate records
 
-This directory holds the debate results that carried over from the earlier
-Python prototype, plus one clearly labelled demo produced by the Go engine.
+This directory holds the debate results reported from the earlier Python
+prototype, one clearly labelled demo and one live debate produced by the Go
+engine, and the live debate's exported transcript.
 
 ## Historical results (reported by the handoff brief)
 
@@ -38,6 +39,29 @@ deterministic offline `mock` agents (`forum demo`). It is an engine
 demonstration — not a historical debate — and its evidence uses non-external
 `mock://` sources reviewed honestly as `unreviewed`. Its outcome shows the
 split-vote/tiebreak and one-sided-ratification paths.
+
+## Live debate (Go engine, real models)
+
+[`live-reason-moral-truths/`](live-reason-moral-truths/) is a new, completed
+3-round debate run through the Go engine with real language models on the
+motion "Reason can independently establish moral truths without divine
+revelation." — the same wording as historical Debate 05, but **not** Debate 05
+and no continuation of it. Debate 05 remains missing-source above.
+
+- Session state: `sessions/reason-moral-truths-live/`
+- Winner **AGAINST**, `average_scores_tiebreak`, average scores 74.50–71.50,
+  vote `split` 1–1 (both evaluators voted against their own side)
+- Ratification: FOR accepted, AGAINST rejected → `ONE_SIDED_RATIFICATION`
+- 28 evidence entries, all `unreviewed` by the default automated reviewer
+- Rounds and ballots: `opencode/deepseek-v4.1-flash-free` (FOR) and
+  `opencode/muse-ember-1.1-free` (AGAINST); ratification answers came from
+  substitute models after the free-tier quota was hit. See
+  [`provenance.md`](live-reason-moral-truths/provenance.md).
+
+Files: [`record.json`](live-reason-moral-truths/record.json),
+[`transcript.md`](live-reason-moral-truths/transcript.md),
+[`export.json`](live-reason-moral-truths/export.json),
+[`provenance.md`](live-reason-moral-truths/provenance.md).
 
 ## Importing an original session later
 

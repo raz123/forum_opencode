@@ -1,0 +1,26 @@
+{
+  "FOR": {
+    "provider": "command",
+    "command": [
+      "python3",
+      "scripts/opencode_agent.py",
+      "--model",
+      "opencode/deepseek-v4.1-flash-free",
+      "--side",
+      "FOR"
+    ],
+    "timeout_seconds": 360
+  },
+  "AGAINST": {
+    "provider": "command",
+    "command": [
+      "python3",
+      "scripts/opencode_agent.py",
+      "--model",
+      "opencode/muse-ember-1.1-free",
+      "--side",
+      "AGAINST"
+    ],
+    "timeout_seconds": 360
+  }
+}

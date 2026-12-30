@@ -45,5 +45,28 @@
     "session_id": "demo-offline",
     "path": "../sessions/demo-offline/",
     "note": "Produced by this Go implementation with deterministic mock agents. It is an offline demonstration, not a historical debate."
-  }
+  },
+  "live_debates": [
+    {
+      "id": "live-reason-moral-truths",
+      "session_id": "reason-moral-truths-live",
+      "motion": "Reason can independently establish moral truths without divine revelation.",
+      "status": "completed",
+      "engine": "github.com/raz123/forum_opencode (Go)",
+      "rounds": 3,
+      "rubric": "logical",
+      "vote_status": "split",
+      "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+      "average_scores": {"FOR": 71.5, "AGAINST": 74.5},
+      "winner": "AGAINST",
+      "basis": "average_scores_tiebreak",
+      "ratification_outcome": "ONE_SIDED_RATIFICATION",
+      "evidence_entries": 28,
+      "evidence_reviewed_outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 28},
+      "relationship_to_debate_05": "new Go-engine debate on the same motion text; not a continuation or reconstruction; Debate 05 remains continuation_pending_missing_source_state",
+      "record": "live-reason-moral-truths/record.json",
+      "transcript": "live-reason-moral-truths/transcript.md",
+      "provenance": "live-reason-moral-truths/provenance.md"
+    }
+  ]
 }

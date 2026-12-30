@@ -66,14 +66,31 @@ internal/agents/         Agent/Reviewer interfaces, mock/OpenAI/Anthropic/comman
 internal/storage/        atomic JSON write, .bak rotation, temp-file recovery, advisory file lock
 internal/dashboard/      HTTP API and embedded static dashboard handler
 web/                     index.html, dashboard.js, styles.css (plain HTML/JS/CSS, embedded with go:embed)
+scripts/opencode_agent.py    command-provider bridge between Forum packets and the local OpenCode CLI
 sessions/demo-offline/   generated offline demo session (config.json + state.json)
-debates/                 historical records (02–05), aggregate results.json, provenance notes
+sessions/reason-moral-truths-live/  live 3-round debate run with real models (complete)
+debates/                 historical records (02–05), live debate exports (live-reason-moral-truths/), results.json
 docs/                    PROTOCOL.md (wire protocol), MIGRATION_ASSESSMENT.md (discovery + migration plan)
 tests/                   end-to-end CLI/HTTP tests and synthetic legacy fixture
 agents.mock.json         offline deterministic mock agents (demo, tests)
 agents.example.json      OpenAI / Anthropic provider example (credentials read from env)
 agents.command.example.json  external command/stdin-stdout agent example
+agents.opencode.example.json command-provider example using scripts/opencode_agent.py
 ```
+
+### Live debate run
+
+`sessions/reason-moral-truths-live/` is a completed 3-round debate on
+"Reason can independently establish moral truths without divine revelation."
+(rounds, evidence review, ballots, verdict and ratification), driven by real
+models through `scripts/opencode_agent.py`. Verdict: **AGAINST** on
+`average_scores_tiebreak` (71.50–74.50) from a split 1–1 vote; ratification
+FOR accepted / AGAINST rejected → **ONE_SIDED_RATIFICATION**. All 28 cited
+sources were marked `unreviewed` by the default reviewer, and the two
+ratification answers came from substitute quota-available models. It is *not*
+a continuation of historical Debate 05. Full details and caveats:
+[`debates/live-reason-moral-truths/provenance.md`](debates/live-reason-moral-truths/provenance.md)
+and [`debates/live-reason-moral-truths/transcript.md`](debates/live-reason-moral-truths/transcript.md).
 
 ## Lifecycle and invariants
 
@@ -177,6 +194,19 @@ offline demo):
   `https://api.anthropic.com/v1/messages`), API key from `ANTHROPIC_API_KEY`.
 - `provider: "command"` — runs an argv command, writes the JSON packet to its
   stdin and reads the JSON reply from stdout (`agents.command.example.json`).
+
+`scripts/opencode_agent.py` is a ready-made command-provider bridge for the
+local [OpenCode](https://opencode.ai) CLI, used for the live debate in this
+repository (`agents.opencode.example.json`). For each packet it starts the
+selected `opencode run --archived --format json -m <model>` call in an empty
+scratch directory, instructs the model not to use tools, extracts the single
+JSON object from the reply, retries up to three times on malformed output,
+and validates the reply shape locally before the Forum engine's own
+validation. The CLI is located via `--cli`, `$OPENCODE_CLI`, `PATH`, or the
+desktop app's bundled CLI. Any model the CLI can reach may be named; the
+example uses free-tier models, whose usage limits can be exhausted mid-run
+(see the live-debate provenance for how the engine kept the session
+consistent when ratification hit that limit).
 
 Credentials are never stored in session files or serialized configuration.
 All provider adapters enforce timeouts and reject non-JSON or protocol-invalid
@@ -308,6 +338,33 @@ accept a session id mismatch. The test fixture
 `tests/testdata/legacy_session.json` is a synthetic format example, not a
 recovered historical debate.
 
+### Live debate (Go engine, real models)
+
+`debates/live-reason-moral-truths/` records the completed live run on the same
+motion text as historical Debate 05 — a new session, not a continuation or
+reconstruction of it (Debate 05 stays missing-source):
+
+| Field | Value |
+|-------|-------|
+| Session | `sessions/reason-moral-truths-live/` |
+| Rounds / rubric | 3 of 3 / `logical` (logic 60%) |
+| FOR / AGAINST in rounds and ballots | `opencode/deepseek-v4.1-flash-free` / `opencode/muse-ember-1.1-free` |
+| Votes | split 1–1 (each evaluator voted against its own side) |
+| Average scores | FOR 71.50, AGAINST 74.50 → winner **AGAINST**, `average_scores_tiebreak` |
+| Dissent | `AGAINST` evaluator (the one whose ballot voted FOR) |
+| Ratification | FOR accepted · AGAINST rejected → **ONE_SIDED_RATIFICATION** |
+| Evidence | 28 entries, all `unreviewed` (default automated reviewer; no verification performed) |
+
+The original models hit the OpenCode free-tier usage limit right after the
+ballots; the failed ratification call committed nothing, and both
+ratification answers were then produced by substitute models
+(`opencode/flint-v1.1-free` for FOR, `opencode/nemotron-3.5-lightning-free`
+for AGAINST) and submitted with `forum ratify`. Files:
+[`record.json`](debates/live-reason-moral-truths/record.json),
+[`provenance.md`](debates/live-reason-moral-truths/provenance.md),
+[`transcript.md`](debates/live-reason-moral-truths/transcript.md),
+[`export.json`](debates/live-reason-moral-truths/export.json).
+
 ## Testing
 
 - `internal/debate` — lifecycle, bounds and early termination, blindness and
@@ -337,5 +394,8 @@ recovered historical debate.
   The default automated reviewer truthfully marks everything `unreviewed`.
 - The mock provider is deterministic and illustrative only; its `mock://`
   evidence is not research and its ballots do not reflect real judgment.
+- The live debate is one 3-round run by two free-tier models with every
+  citation left `unreviewed` and substituted models for ratification; it is a
+  demonstration of the protocol, not a settled verdict on the motion.
 - No original Python Forum source, tests or Debate 05 state existed to migrate;
   see the historical note above and the migration assessment for evidence.
