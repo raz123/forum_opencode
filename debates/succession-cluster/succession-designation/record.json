@@ -24,7 +24,7 @@
     "ratification": {
       "FOR": "opencode-go/deepseek-v4.1-flash (substitute)",
       "AGAINST": "opencode-go/muse-ember-1.1 (substitute)",
-      "reason": "All opencode/*-free models hit 'Free usage limit reached' by the time ratification ran. The failed ratification committed nothing; the two answers were produced with OpenCode Go models through the same bridge and submitted by resuming forum run."
+      "reason": "All opencode/*-free models hit 'Free usage limit reached' by the time ratification ran. The failed ratification committed nothing; the two answers were produced with OpenCode Go models through the same bridge and submitted by resuming forumctl run."
     },
     "automated_evidence_reviewer": "agents.UnreviewedReviewer (default; no REVIEWER configured at creation time; no external verification performed)"
   },

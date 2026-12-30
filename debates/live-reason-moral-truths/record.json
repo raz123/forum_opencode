@@ -25,7 +25,7 @@
     "ratification": {
       "FOR": "opencode/flint-v1.1-free (substitute)",
       "AGAINST": "opencode/nemotron-3.5-lightning-free (substitute)",
-      "reason": "The original two models returned 'Free usage limit reached' when ratification began at 2026-12-30T06:17:50Z. The runner committed nothing from that failed attempt (state stayed in RATIFICATION with zero ratifications); both ratification answers were then produced with quota-available models and submitted manually through forum ratify."
+      "reason": "The original two models returned 'Free usage limit reached' when ratification began at 2026-12-30T06:17:50Z. The runner committed nothing from that failed attempt (state stayed in RATIFICATION with zero ratifications); both ratification answers were then produced with quota-available models and submitted manually through forumctl ratify."
     },
     "automated_evidence_reviewer": "agents.UnreviewedReviewer (default; no external verification performed)"
   },
