@@ -1,0 +1,83 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "succession-imamate-quran",
+  "session_id": "succession-imamate-quran",
+  "cluster": "succession-cluster",
+  "motion": "The doctrine of Imamate has sufficient foundations in the Quran.",
+  "status": "completed",
+  "started_at": "2026-12-30T07:15:44Z",
+  "completed_at": "2026-12-30T07:28:18Z",
+  "engine": {
+    "implementation": "github.com/raz123/forum_opencode (Go)",
+    "protocol_version": "1.0",
+    "config_hash": "b166bc535c8248633183c1b17fa6694b4bf56b8be12404c3ba284e1b37a7d39d",
+    "max_rounds": 3,
+    "rubric": "balanced",
+    "weights": {"evidence": 0.4, "logic": 0.3, "rebuttal": 0.2, "intellectual_honesty": 0.1},
+    "early_termination": "both sides set request_end=true in round 3; closed at round 3 (also max_rounds)",
+    "claim_accuracy_audit_instructions": true
+  },
+  "agents": {
+    "transport": "provider=command via scripts/opencode_agent.py (local OpenCode CLI); each agent runs in an empty scratch directory and is told not to use tools",
+    "configured_at_creation": {"FOR": "opencode/iceman-free", "AGAINST": "opencode/nemotron-3.5-lightning-free"},
+    "first_attempt": "The free-model attempt failed in round 1 on 'Free usage limit reached'; nothing was committed (state stayed ROUND_01 with no submissions).",
+    "rounds_and_ballots": {"FOR": "opencode-go/deepseek-v4.1-flash", "AGAINST": "opencode-go/muse-ember-1.1"},
+    "ratification": {"FOR": "opencode-go/deepseek-v4.1-flash", "AGAINST": "opencode-go/muse-ember-1.1"},
+    "substitutions": "Free models were exhausted before round 1; the run was resumed with OpenCode Go models. config.agents still names the originally configured free models.",
+    "automated_evidence_reviewer": "Intended: command reviewer opencode-go/glm-5.3-flash via REVIEWER. Actual: agents.UnreviewedReviewer, because the queue invoked a stale forum binary built before REVIEWER support. All 44 entries were finalized as unreviewed in about one second."
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 15, "AGAINST": 7}},
+    {"round": 2, "evidence": {"FOR": 5, "AGAINST": 5}},
+    {"round": 3, "evidence": {"FOR": 8, "AGAINST": 4}, "request_end": {"FOR": true, "AGAINST": true}}
+  ],
+  "evidence_ledger": {
+    "entries": 44,
+    "finalized": true,
+    "outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 44},
+    "note": "No evidence was actually reviewed (see automated_evidence_reviewer above). No citation or hadith grading is verified or treated as established fact."
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vote": "AGAINST",
+      "normalized_scores": {"FOR": 76.0, "AGAINST": 81.0},
+      "criteria": {
+        "FOR": {"evidence": 8, "logic": 7, "rebuttal": 7, "intellectual_honesty": 9},
+        "AGAINST": {"evidence": 8, "logic": 8, "rebuttal": 8, "intellectual_honesty": 9}
+      }
+    },
+    "AGAINST_evaluator": {
+      "model": "opencode-go/muse-ember-1.1",
+      "vote": "AGAINST",
+      "normalized_scores": {"FOR": 76.0, "AGAINST": 80.0},
+      "criteria": {
+        "FOR": {"evidence": 7, "logic": 7, "rebuttal": 9, "intellectual_honesty": 9},
+        "AGAINST": {"evidence": 7, "logic": 9, "rebuttal": 8, "intellectual_honesty": 9}
+      }
+    },
+    "note": "Both evaluators voted AGAINST; the FOR-side evaluator also voted AGAINST its own side."
+  },
+  "preliminary_verdict": {
+    "average_scores": {"FOR": 76.0, "AGAINST": 80.5},
+    "votes": {"FOR": 0, "AGAINST": 2, "TIE": 0},
+    "vote_status": "unanimous",
+    "score_leader": "AGAINST",
+    "winner": "AGAINST",
+    "basis": "unanimous_vote",
+    "dissent": [],
+    "note": "Unanimous vote for AGAINST; the average scores (76.00-80.50 on the 0-100 balanced-rubric scale) are reported alongside, not as a separate basis."
+  },
+  "ratification": {
+    "FOR": {"accept": true, "model": "opencode-go/deepseek-v4.1-flash"},
+    "AGAINST": {"accept": true, "model": "opencode-go/muse-ember-1.1"},
+    "outcome": "MUTUAL_AGREEMENT",
+    "note": "The FOR-side ratifier accepted the AGAINST verdict, noting that its own ballot had voted AGAINST."
+  },
+  "artifacts": {
+    "session": "../../../sessions/succession-imamate-quran/ (config.json, state.json)",
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md"
+  }
+}

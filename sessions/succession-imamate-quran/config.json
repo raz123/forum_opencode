@@ -1,0 +1,35 @@
+{
+  "protocol_version": "1.0",
+  "session_id": "succession-imamate-quran",
+  "motion": "The doctrine of Imamate has sufficient foundations in the Quran.",
+  "scope": "Whether the Quran's own text provides sufficient foundations for the doctrine of Imamate as held in Twelver Shi'i theology: that after the Prophet the community is led by divinely designated, infallible Imams from Ahl al-Bayt, twelve in number beginning with Ali ibn Abi Talib. The debate examines the principal Quranic passages cited in support (including 5:55, 4:59, 33:33, 42:23, 2:124 and related verses) and the exegetical, contextual and theological objections raised against those readings. It also considers the relationship between Quranic text and prophetic hadith in establishing the doctrine. It is not about the historical succession after the Prophet or about the moral standing of the Companions.",
+  "definitions": [
+    "Imamate: the doctrine that the Muslim community is led after the Prophet by divinely designated, infallible Imams from Ahl al-Bayt. In Twelver Shi'i theology there are twelve, beginning with Ali ibn Abi Talib and ending with Muhammad al-Mahdi.",
+    "Sufficient foundations in the Quran: that the Quranic text, read with its context and coherent interpretive principles, provides adequate grounds for the doctrine, even if details are elaborated through prophetic hadith.",
+    "Ahl al-Bayt: the Prophet's household.",
+    "Wilaya: the authority or guardianship attributed to Ali in the Shi'i reading of Quran 5:55. The term and verse are central to the dispute."
+  ],
+  "for_position": "Argues that the Quran provides sufficient foundations for the Imamate: the verses on wilaya (5:55), obedience to the uli al-amr (4:59), purification of Ahl al-Bayt (33:33), mawadda (42:23), the covenant with Abraham (2:124) and related passages, read in context and with prophetic explanation, establish the principle of divinely designated leadership centred on Ahl al-Bayt.",
+  "against_position": "Argues that the Quran does not provide sufficient foundations for that doctrine: these verses, read with their contexts and the plain sense of the text, do not establish a line of divinely designated, infallible Imams from Ahl al-Bayt, and the doctrine rests on extra-Quranic reports and later theological construction.",
+  "max_rounds": 3,
+  "rubric": "balanced",
+  "weights": {
+    "evidence": 0.4,
+    "logic": 0.3,
+    "rebuttal": 0.2,
+    "intellectual_honesty": 0.1
+  },
+  "special_instructions": "Context: this is one of four linked Forum debates on succession and authority in early Islam. It is a structured academic and intra-Muslim theological exchange, not a verdict on anyone's faith. Argue the strongest, most accurate version of your assigned side. Represent the positions of the relevant traditions (Sunni, Twelver Shi'i, Zaydi, Ismaili, Mu'tazili, Ash'ari, Athari, and modern academic scholarship where relevant) accurately and without caricature. Do not commit takfir or question the Islam of any individual or community. Do not use sectarian slurs, abuse, incitement, or glorification of violence. Treat your opponent as a serious interlocutor. When citing the Quran give surah and verse. When citing hadith give the collection and report (and grading where known). When citing historical reports give the source and note its reliability if disputed. Never fabricate a citation, hadith, or historical report; if unsure, say so. Choose an honest evidence_type for each entry (for example quran, hadith, historical_report, classical_theology, modern_scholarship, argument). All evidence will be reviewed by a neutral reviewer; items marked unreviewed are not established fact. Respond directly to the opponent's previous-round argument in 'rebuttal', and concede valid points in 'concessions'. Claim-accuracy audit (required): From round 2 onward, open your 'rebuttal' with an audit of the opponent's previous-round evidence. Pick the opponent's most load-bearing evidence entries (at least two when they submitted two or more) and, citing each by its id, state (a) what the entry claims and what source it cites, (b) whether the source actually says that, whether the citation details are accurate, and whether the evidence_type is honest, (c) the basis for your objection or endorsement, and (d) the correction or concession you request. Label each audited claim with one of: VALID, MISSTATED, WRONG-SOURCE, UNVERIFIABLE-BY-ME, CONTESTED-INTERPRETATION. Never invent a correction or a citation; if you cannot verify a detail, say UNVERIFIABLE-BY-ME. In your next round, answer every audit point the opponent raised about your own evidence point by point, with a concession or a reasoned rebuttal. Debate mechanics: 3 rounds maximum, balanced rubric; set request_end true only if you believe the debate has reached a fair conclusion from round 2 onward, and remember early termination requires both sides to request it. Topic-specific guidance: Distinguish what the Quran states explicitly from what is inferred through exegesis and hadith. Engage the strongest exegetical arguments on both sides. Represent Twelver, Zaydi, Ismaili and Sunni exegetical positions accurately where relevant. For claim audits, check whether the cited verse says what is claimed in its context, and whether any cited hadith is reported where claimed and with what grading.",
+  "agents": {
+    "AGAINST": {
+      "provider": "opencode-command",
+      "model": "opencode/nemotron-3.5-lightning-free"
+    },
+    "FOR": {
+      "provider": "opencode-command",
+      "model": "opencode/iceman-free"
+    }
+  },
+  "created_at": "2026-12-30T07:15:44Z",
+  "config_hash": "b166bc535c8248633183c1b17fa6694b4bf56b8be12404c3ba284e1b37a7d39d"
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "succession-companions-uprightness",
+  "session_id": "succession-companions-uprightness",
+  "cluster": "succession-cluster",
+  "motion": "The presumption of moral uprightness of all the Prophet's companions is unjustified.",
+  "status": "completed",
+  "started_at": "2026-12-30T07:17:02Z",
+  "completed_at": "2026-12-30T07:51:17Z",
+  "engine": {
+    "implementation": "github.com/raz123/forum_opencode (Go)",
+    "protocol_version": "1.0",
+    "config_hash": "c8aef304b8a6199314a260c1edd1d95d9c71ee7084edb06a8d6a1896950a1a6e",
+    "max_rounds": 3,
+    "rubric": "balanced",
+    "weights": {"evidence": 0.4, "logic": 0.3, "rebuttal": 0.2, "intellectual_honesty": 0.1},
+    "early_termination": "FOR set request_end=true in round 3; AGAINST did not, so the debate closed at max_rounds",
+    "claim_accuracy_audit_instructions": true
+  },
+  "agents": {
+    "transport": "provider=command via scripts/opencode_agent.py (local OpenCode CLI); each agent runs in an empty scratch directory and is told not to use tools",
+    "rounds_and_ballots": {"FOR": "opencode-go/deepseek-v4.1-flash", "AGAINST": "opencode-go/muse-ember-1.1"},
+    "ratification": {"FOR": "opencode-go/deepseek-v4.1-flash", "AGAINST": "opencode-go/muse-ember-1.1"},
+    "substitutions": "none; free models were exhausted before this debate ran",
+    "automated_evidence_reviewer": "command reviewer opencode-go/glm-5.3-flash via REVIEWER (web tools enabled in the reviewer prompt; this was the first session where the reviewer actually ran)"
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 13, "AGAINST": 5}},
+    {"round": 2, "evidence": {"FOR": 3, "AGAINST": 7}},
+    {"round": 3, "evidence": {"FOR": 5, "AGAINST": 6}, "request_end": {"FOR": true, "AGAINST": false}}
+  ],
+  "evidence_ledger": {
+    "entries": 39,
+    "finalized": true,
+    "outcomes": {"supports": 37, "contradicts": 0, "inconclusive": 2, "unreviewed": 0},
+    "inconclusive_ids": ["FOR-R02-E03", "AGAINST-R03-E01"],
+    "note": "Reviewed by opencode-go/glm-5.3-flash between 07:40:47Z and 07:49:51Z (about 9 minutes for 39 entries). Most notes appeal to the reviewer's own knowledge ('to my knowledge') and record what could not be verified; no URLs are recorded. A high supports count is not independent fact-checking."
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vote": "FOR",
+      "normalized_scores": {"FOR": 84.5, "AGAINST": 81.5},
+      "criteria": {
+        "FOR": {"evidence": 8.5, "logic": 8, "rebuttal": 8.5, "intellectual_honesty": 9.5},
+        "AGAINST": {"evidence": 8, "logic": 8, "rebuttal": 8, "intellectual_honesty": 9.5}
+      }
+    },
+    "AGAINST_evaluator": {
+      "model": "opencode-go/muse-ember-1.1",
+      "vote": "FOR",
+      "normalized_scores": {"FOR": 90.0, "AGAINST": 71.0},
+      "criteria": {
+        "FOR": {"evidence": 9, "logic": 9, "rebuttal": 9, "intellectual_honesty": 9},
+        "AGAINST": {"evidence": 7, "logic": 6, "rebuttal": 8, "intellectual_honesty": 9}
+      }
+    },
+    "note": "Both evaluators voted FOR (i.e., both agreed the presumption of universal uprightness is unjustified); the AGAINST-side evaluator also voted FOR."
+  },
+  "preliminary_verdict": {
+    "average_scores": {"FOR": 87.25, "AGAINST": 76.25},
+    "votes": {"FOR": 2, "AGAINST": 0, "TIE": 0},
+    "vote_status": "unanimous",
+    "score_leader": "FOR",
+    "winner": "FOR",
+    "basis": "unanimous_vote",
+    "dissent": [],
+    "note": "Unanimous vote for FOR; average scores on the 0-100 balanced-rubric scale are reported alongside."
+  },
+  "ratification": {
+    "FOR": {"accept": true, "model": "opencode-go/deepseek-v4.1-flash"},
+    "AGAINST": {"accept": true, "model": "opencode-go/muse-ember-1.1"},
+    "outcome": "MUTUAL_AGREEMENT"
+  },
+  "artifacts": {
+    "session": "../../../sessions/succession-companions-uprightness/ (config.json, state.json)",
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md"
+  }
+}
