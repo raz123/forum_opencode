@@ -135,6 +135,11 @@ func TestStaticAssetsAndConfig(t *testing.T) {
 	if status != http.StatusOK || !strings.Contains(hdr.Get("Content-Type"), "javascript") || len(js) < 500 {
 		t.Fatalf("dashboard.js status=%d type=%q len=%d", status, hdr.Get("Content-Type"), len(js))
 	}
+	for _, want := range []string{"pause-auto", "resume-auto", "Auto-run to completion", "Export transcript", "Export JSON"} {
+		if !strings.Contains(string(js), want) {
+			t.Errorf("dashboard.js missing %q", want)
+		}
+	}
 	status, hdr, css := c.do(http.MethodGet, "/styles.css", "")
 	if status != http.StatusOK || !strings.Contains(hdr.Get("Content-Type"), "text/css") || len(css) < 500 {
 		t.Fatalf("styles.css status=%d type=%q len=%d", status, hdr.Get("Content-Type"), len(css))

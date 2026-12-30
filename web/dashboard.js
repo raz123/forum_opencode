@@ -27,7 +27,17 @@
     config: { auto_run: false },
     busy: false,
     timer: null,
+    autoPaused: false,
+    autoAbort: null,
   };
+
+  function saveAutoPaused() {
+    try {
+      localStorage.setItem("forum.autoPaused", app.autoPaused ? "1" : "0");
+    } catch (e) {
+      /* storage may be unavailable (private mode); pause still works in memory */
+    }
+  }
 
   const $ = (sel, root) => (root || document).querySelector(sel);
 
@@ -242,11 +252,17 @@
       html += '<button type="button" class="btn primary" data-action="' + advanceAction + '"' + (advanceDisabled ? " disabled" : "") + ">" + esc(advanceLabel) + "</button>";
     }
     if (app.config.auto_run && phase !== "COMPLETE") {
-      html += '<button type="button" class="btn" data-action="run" data-step="complete">Auto-run to completion</button>';
-      if (isRoundPhase(phase)) html += '<button type="button" class="btn" data-action="run" data-step="round">Run this round</button>';
-      if (phase === "EVIDENCE_REVIEW") html += '<button type="button" class="btn" data-action="run" data-step="evidence">Run evidence review</button>';
-      if (phase === "BALLOT") html += '<button type="button" class="btn" data-action="run" data-step="ballots">Run ballots</button>';
-      if (phase === "RATIFICATION") html += '<button type="button" class="btn" data-action="run" data-step="ratification">Run ratification</button>';
+      if (app.autoPaused) {
+        html += '<button type="button" class="btn" data-action="resume-auto">Resume automation</button>';
+        note = (note ? note + " " : "") + "Automation is paused. Manual controls remain fully available; no automated step will start until you resume.";
+      } else {
+        html += '<button type="button" class="btn" data-action="run" data-step="complete">Auto-run to completion</button>';
+        if (isRoundPhase(phase)) html += '<button type="button" class="btn" data-action="run" data-step="round">Run this round</button>';
+        if (phase === "EVIDENCE_REVIEW") html += '<button type="button" class="btn" data-action="run" data-step="evidence">Run evidence review</button>';
+        if (phase === "BALLOT") html += '<button type="button" class="btn" data-action="run" data-step="ballots">Run ballots</button>';
+        if (phase === "RATIFICATION") html += '<button type="button" class="btn" data-action="run" data-step="ratification">Run ratification</button>';
+        html += '<button type="button" class="btn ghost" data-action="pause-auto">Pause automation</button>';
+      }
     }
     html += '<a class="btn" href="/api/sessions/' + encodeURIComponent(id) + '/export?format=md" download>Export transcript (.md)</a>' +
       '<a class="btn" href="/api/sessions/' + encodeURIComponent(id) + '/export?format=json" download>Export JSON</a>' +
@@ -545,7 +561,11 @@
       await fn();
       await refreshAll(app.currentId);
     } catch (e) {
-      toast(e.message, true);
+      if (e && e.name === "AbortError") {
+        toast("Automated step paused before completion. The session kept its last committed state.");
+      } else {
+        toast(e.message, true);
+      }
       try { await refreshAll(app.currentId); } catch (e2) { /* ignore */ }
     } finally {
       app.busy = false;
@@ -580,10 +600,31 @@
     }
     if (action === "run") {
       const step = btn.dataset.step || "complete";
-      await runAction(btn, async function () {
-        await api(base + "/run?step=" + encodeURIComponent(step), { method: "POST" });
-        toast("Automated run finished.");
-      });
+      const ctrl = new AbortController();
+      app.autoAbort = ctrl;
+      try {
+        await runAction(btn, async function () {
+          await api(base + "/run?step=" + encodeURIComponent(step), { method: "POST", signal: ctrl.signal });
+          toast("Automated run finished.");
+        });
+      } finally {
+        if (app.autoAbort === ctrl) app.autoAbort = null;
+      }
+      return;
+    }
+    if (action === "pause-auto") {
+      app.autoPaused = true;
+      saveAutoPaused();
+      if (app.autoAbort) app.autoAbort.abort();
+      renderMain();
+      toast("Automation paused. Manual controls remain available.");
+      return;
+    }
+    if (action === "resume-auto") {
+      app.autoPaused = false;
+      saveAutoPaused();
+      renderMain();
+      toast("Automation resumed.");
       return;
     }
     if (action === "template") {
@@ -715,6 +756,11 @@
       app.config = await api("/api/config");
     } catch (e) {
       app.config = { auto_run: false };
+    }
+    try {
+      app.autoPaused = localStorage.getItem("forum.autoPaused") === "1";
+    } catch (e) {
+      app.autoPaused = false;
     }
     $("#refresh-btn").addEventListener("click", function () {
       refreshAll(app.currentId).catch(function (e) { toast(e.message, true); });

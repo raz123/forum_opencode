@@ -271,6 +271,13 @@ current round, agents, transcript, evidence and reviews, scorecards, votes,
 the preliminary verdict and ratification outcomes. Assets are embedded into
 the binary from `web/` and also match the files on disk.
 
+When a runner is configured (`--agents`), **Pause automation** stops automatic
+progression: a queued automated step is not started, an in-flight automated
+request is aborted client-side (the server cancels the agent work and commits
+nothing partial), and automated buttons are replaced by **Resume automation**.
+Manual advance, submission, review, ballot and ratification controls stay
+available while paused. The pause flag is remembered in browser storage.
+
 ## Historical records
 
 - `debates/results.json` — aggregate index of historical records and the
