@@ -5,7 +5,17 @@ A separate debate series with a different setup from the earlier runs: a
 their own tradition's strongest scholarship, with a **research pass** before
 the debate.
 
-Status: **proposed / not yet run**. The first four topics are listed below.
+Status: **running** — first slate (topics **1, 2, 4, 8**), five rounds each:
+`sessions/shia-sunni-occultation`, `sessions/shia-sunni-purification-verse`,
+`sessions/shia-sunni-saqifa`, `sessions/shia-sunni-muta`. Research dossiers
+for all eight expert sides are in `debates/shia-sunni/*/dossiers/`.
+
+Models for this slate (OpenCode Go plan; the free `opencode/*-free` pool was
+exhausted): Shia expert `opencode-go/muse-ember-1.1`, Sunni expert
+`opencode-go/qwen3.8-flash`, neutral reviewer `opencode-go/glm-5.3-flash`
+(web tools enabled in the reviewer prompt). The orchestration lives in
+`scripts/expert_series.py`; resolution of the propositions is a model
+judgment, not a scholarly ruling.
 
 ## Why this setup
 
@@ -15,7 +25,7 @@ reviewer. For intra-Muslim topics that is weak: the interesting question is
 not just formal logic but which primary works each tradition actually relies
 on and whether the citations are accurate.
 
-Proposed pipeline per debate:
+Pipeline per debate:
 
 1. **Research pass (tools on).** Each expert researches its own tradition's
    top works on the proposition with web access (search/fetch), and produces
