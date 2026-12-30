@@ -1,0 +1,84 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "succession-ghadir-khumm",
+  "session_id": "succession-ghadir-khumm",
+  "cluster": "succession-cluster",
+  "motion": "The events of Ghadir Khumm establish political and religious succession rather than merely spiritual allegiance.",
+  "status": "completed",
+  "started_at": "2026-12-30T07:17:02Z",
+  "completed_at": "2026-12-30T08:25:51Z",
+  "engine": {
+    "implementation": "github.com/raz123/forum_opencode (Go)",
+    "protocol_version": "1.0",
+    "config_hash": "7a82e25163cea4a2b4d31868a8da699d6a372c7811b4207fd5b6611335e6d0ba",
+    "max_rounds": 3,
+    "rubric": "balanced",
+    "weights": {"evidence": 0.4, "logic": 0.3, "rebuttal": 0.2, "intellectual_honesty": 0.1},
+    "early_termination": "FOR set request_end=true in round 3; AGAINST did not, so the debate closed at max_rounds",
+    "claim_accuracy_audit_instructions": true
+  },
+  "agents": {
+    "transport": "provider=command via scripts/opencode_agent.py (local OpenCode CLI); each agent runs in an empty scratch directory and is told not to use tools",
+    "rounds_and_ballots": {"FOR": "opencode-go/deepseek-v4.1-flash", "AGAINST": "opencode-go/muse-ember-1.1"},
+    "ratification": {"FOR": "opencode-go/deepseek-v4.1-flash", "AGAINST": "opencode-go/muse-ember-1.1"},
+    "substitutions": "none; free models were exhausted before this debate ran",
+    "automated_evidence_reviewer": "command reviewer opencode-go/glm-5.3-flash via REVIEWER (web tools enabled in the prompt; notes mostly cite the reviewer's own knowledge and flag what it could not verify)"
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 13, "AGAINST": 7}},
+    {"round": 2, "evidence": {"FOR": 6, "AGAINST": 7}},
+    {"round": 3, "evidence": {"FOR": 4, "AGAINST": 7}, "request_end": {"FOR": true, "AGAINST": false}}
+  ],
+  "evidence_ledger": {
+    "entries": 44,
+    "finalized": true,
+    "outcomes": {"supports": 39, "contradicts": 1, "inconclusive": 4, "unreviewed": 0},
+    "contradicts_ids": ["FOR-R02-E02"],
+    "inconclusive_ids": ["FOR-R01-E03", "FOR-R01-E07", "AGAINST-R02-E06", "FOR-R03-E02"],
+    "contradicts_note": "FOR-R02-E02 attributed to Jami' al-Tirmidhi 3712 an 'Imran ibn Husayn report with the wording 'the wali of every believer after me'. The reviewer marked it contradicts from memory: in the common numbering Tirmidhi 3712 is the Ghadir report of Zayd ibn Arqam, whose grading is hasan gharib, not the wording cited; the entry appears to conflate two reports.",
+    "note": "Reviewed by opencode-go/glm-5.3-flash between 08:04:25Z and 08:24:12Z (about 20 minutes for 44 entries; all reviews commit together at the end). Notes mostly rely on the reviewer's own knowledge; no URLs are recorded."
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "vote": "AGAINST",
+      "normalized_scores": {"FOR": 78.4, "AGAINST": 81.5},
+      "criteria": {
+        "FOR": {"evidence": 7.5, "logic": 7.3, "rebuttal": 8.5, "intellectual_honesty": 9.5},
+        "AGAINST": {"evidence": 7.8, "logic": 8.1, "rebuttal": 8.4, "intellectual_honesty": 9.2}
+      }
+    },
+    "AGAINST_evaluator": {
+      "model": "opencode-go/muse-ember-1.1",
+      "vote": "FOR",
+      "normalized_scores": {"FOR": 77.0, "AGAINST": 76.0},
+      "criteria": {
+        "FOR": {"evidence": 7, "logic": 8, "rebuttal": 8, "intellectual_honesty": 9},
+        "AGAINST": {"evidence": 8, "logic": 7, "rebuttal": 7, "intellectual_honesty": 9}
+      }
+    },
+    "note": "Each evaluator voted for its own side (FOR's evaluator voted AGAINST, AGAINST's evaluator voted FOR): split 1-1."
+  },
+  "preliminary_verdict": {
+    "average_scores": {"FOR": 77.7, "AGAINST": 78.75},
+    "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+    "vote_status": "split",
+    "score_leader": "AGAINST",
+    "winner": "AGAINST",
+    "basis": "average_scores_tiebreak",
+    "dissent": ["AGAINST"],
+    "note": "Split vote resolved by a 1.05-point average-score margin on the 0-100 balanced-rubric scale; a tiebreak, not consensus. The dissenting evaluator is the AGAINST-side evaluator, whose ballot voted FOR."
+  },
+  "ratification": {
+    "FOR": {"accept": true, "model": "opencode-go/deepseek-v4.1-flash"},
+    "AGAINST": {"accept": false, "model": "opencode-go/muse-ember-1.1"},
+    "outcome": "ONE_SIDED_RATIFICATION",
+    "note": "The FOR-side ratifier accepted the verdict (its own ballot had voted AGAINST); the AGAINST-side ratifier rejected it (its own ballot had voted FOR and it disputed the average-score tiebreak)."
+  },
+  "artifacts": {
+    "session": "../../../sessions/succession-ghadir-khumm/ (config.json, state.json)",
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md"
+  }
+}
