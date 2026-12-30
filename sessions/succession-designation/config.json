@@ -1,0 +1,35 @@
+{
+  "protocol_version": "1.0",
+  "session_id": "succession-designation",
+  "motion": "The Prophet Muhammad صلى الله عليه وسلم explicitly designated his successor.",
+  "scope": "Whether the Prophet Muhammad (peace be upon him) explicitly designated a particular person as his successor to lead the Muslim community after his death. The debate examines the main textual and historical evidence: reports supporting designation of Ali ibn Abi Talib (such as the Ghadir Khumm declaration, 'Whoever I am his mawla, Ali is his mawla', and related reports), and evidence cited against an explicit designation (the absence of a named successor in the Prophet's final illness, the hadith of the ink and paper, and accounts of the community's consultation at Saqifa). It asks what counts as an explicit designation (nass) and how the reliability, context and interpretation of the relevant reports should be weighed. It is not about the merits of the first four caliphs, the truth of either theological tradition as a whole, or the events of Karbala.",
+  "definitions": [
+    "Explicit designation (nass): a clear statement or act by the Prophet naming, or unmistakably indicating, a specific person as his successor, as distinct from hints, personal merit, or later communal choice.",
+    "Successor (khalifa or imam): the person who holds leadership of the Muslim community after the Prophet's death.",
+    "Mutawatir: a report transmitted by so many independent chains at every generation that it yields certain knowledge, as distinct from ahad (solitary) reports.",
+    "Saqifa: the meeting of the Ansar and some Companions at the Saqifa of Banu Sa'ida after the Prophet's death at which Abu Bakr was chosen as caliph."
+  ],
+  "for_position": "Affirms the motion: the Prophet explicitly designated Ali ibn Abi Talib as his successor, chiefly through the Ghadir Khumm declaration and related reports and acts, and this designation was clear enough to bind the community.",
+  "against_position": "Denies the motion: the Prophet did not explicitly designate a successor; he left the matter to the community, and the reports cited as designation are either not explicit or concern Ali's status and merits rather than succession.",
+  "max_rounds": 3,
+  "rubric": "balanced",
+  "weights": {
+    "evidence": 0.4,
+    "logic": 0.3,
+    "rebuttal": 0.2,
+    "intellectual_honesty": 0.1
+  },
+  "special_instructions": "Context: this is one of four linked Forum debates on succession and authority in early Islam. It is a structured academic and intra-Muslim theological exchange, not a verdict on anyone's faith. Argue the strongest, most accurate version of your assigned side. Represent the positions of the relevant traditions (Sunni, Twelver Shi'i, Zaydi, Ismaili, Mu'tazili, Ash'ari, Athari, and modern academic scholarship where relevant) accurately and without caricature. Do not commit takfir or question the Islam of any individual or community. Do not use sectarian slurs, abuse, incitement, or glorification of violence. Treat your opponent as a serious interlocutor. When citing the Quran give surah and verse. When citing hadith give the collection and report (and grading where known). When citing historical reports give the source and note its reliability if disputed. Never fabricate a citation, hadith, or historical report; if unsure, say so. Choose an honest evidence_type for each entry (for example quran, hadith, historical_report, classical_theology, modern_scholarship, argument). All evidence will be reviewed by a neutral reviewer; items marked unreviewed are not established fact. Respond directly to the opponent's previous-round argument in 'rebuttal', and concede valid points in 'concessions'. Debate mechanics: 3 rounds maximum, balanced rubric; set request_end true only if you believe the debate has reached a fair conclusion from round 2 onward, and remember early termination requires both sides to request it. Topic-specific guidance: Weigh what kind of report or act would count as 'explicit' and whether it was publicly understood and acted upon. Attend to the context of each report. Distinguish between the authenticity of a report and its interpretation.",
+  "agents": {
+    "AGAINST": {
+      "provider": "opencode-command",
+      "model": "opencode/flint-v1.1-free"
+    },
+    "FOR": {
+      "provider": "opencode-command",
+      "model": "opencode/iceman-free"
+    }
+  },
+  "created_at": "2026-12-30T06:51:55Z",
+  "config_hash": "dce7ef1d30f7d091bc6c7f83566024fa6acabe502b617879fdb8d2e5efb21a16"
+}

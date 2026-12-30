@@ -1,0 +1,85 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "succession-designation",
+  "session_id": "succession-designation",
+  "cluster": "succession-cluster",
+  "motion": "The Prophet Muhammad \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064a\u0647 \u0648\u0633\u0644\u0645 explicitly designated his successor.",
+  "status": "completed",
+  "started_at": "2026-12-30T06:51:55Z",
+  "completed_at": "2026-12-30T07:16:56Z",
+  "engine": {
+    "implementation": "github.com/raz123/forum_opencode (Go)",
+    "protocol_version": "1.0",
+    "config_hash": "dce7ef1d30f7d091bc6c7f83566024fa6acabe502b617879fdb8d2e5efb21a16",
+    "max_rounds": 3,
+    "rubric": "balanced",
+    "weights": {"evidence": 0.4, "logic": 0.3, "rebuttal": 0.2, "intellectual_honesty": 0.1},
+    "early_termination": "FOR set request_end=true in round 3; AGAINST did not, so the debate closed at max_rounds",
+    "claim_accuracy_audit_instructions": false,
+    "note": "Created before the claim-accuracy audit requirement and the REVIEWER command existed; it therefore uses the original instructions and the default UnreviewedReviewer."
+  },
+  "agents": {
+    "transport": "provider=command via scripts/opencode_agent.py (local OpenCode CLI); each agent runs in an empty scratch directory and is told not to use tools",
+    "rounds_and_ballots": {"FOR": "opencode/iceman-free", "AGAINST": "opencode/flint-v1.1-free"},
+    "ratification": {
+      "FOR": "opencode-go/deepseek-v4.1-flash (substitute)",
+      "AGAINST": "opencode-go/muse-ember-1.1 (substitute)",
+      "reason": "All opencode/*-free models hit 'Free usage limit reached' by the time ratification ran. The failed ratification committed nothing; the two answers were produced with OpenCode Go models through the same bridge and submitted by resuming forum run."
+    },
+    "automated_evidence_reviewer": "agents.UnreviewedReviewer (default; no REVIEWER configured at creation time; no external verification performed)"
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 6, "AGAINST": 6}},
+    {"round": 2, "evidence": {"FOR": 5, "AGAINST": 9}},
+    {"round": 3, "evidence": {"FOR": 5, "AGAINST": 8}, "request_end": {"FOR": true, "AGAINST": false}}
+  ],
+  "evidence_ledger": {
+    "entries": 39,
+    "finalized": true,
+    "outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 39},
+    "note": "All 39 entries were marked unreviewed by the default reviewer. No citation, hadith grading or historical report was independently verified and none is treated as established fact."
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "model": "opencode/iceman-free",
+      "vote": "TIE",
+      "normalized_scores": {"FOR": 71.0, "AGAINST": 71.0},
+      "criteria": {
+        "FOR": {"evidence": 7, "logic": 7, "rebuttal": 7, "intellectual_honesty": 8},
+        "AGAINST": {"evidence": 7, "logic": 7, "rebuttal": 7, "intellectual_honesty": 8}
+      }
+    },
+    "AGAINST_evaluator": {
+      "model": "opencode/flint-v1.1-free",
+      "vote": "AGAINST",
+      "normalized_scores": {"FOR": 47.0, "AGAINST": 52.0},
+      "criteria": {
+        "FOR": {"evidence": 3, "logic": 6, "rebuttal": 6, "intellectual_honesty": 5},
+        "AGAINST": {"evidence": 3, "logic": 7, "rebuttal": 6, "intellectual_honesty": 7}
+      }
+    },
+    "note": "One ballot voted TIE and one voted AGAINST: split 1-1 in evaluator votes (FOR 0, AGAINST 1, TIE 1)."
+  },
+  "preliminary_verdict": {
+    "average_scores": {"FOR": 59.0, "AGAINST": 61.5},
+    "votes": {"FOR": 0, "AGAINST": 1, "TIE": 1},
+    "vote_status": "split",
+    "score_leader": "AGAINST",
+    "winner": "AGAINST",
+    "basis": "average_scores_tiebreak",
+    "dissent": [],
+    "note": "No non-TIE vote opposed the winner, so dissent is empty. The 2.50-point margin on the 0-100 balanced-rubric scale is a score tiebreak, not consensus."
+  },
+  "ratification": {
+    "FOR": {"accept": true, "model": "opencode-go/deepseek-v4.1-flash (substitute)"},
+    "AGAINST": {"accept": true, "model": "opencode-go/muse-ember-1.1 (substitute)"},
+    "outcome": "MUTUAL_AGREEMENT",
+    "note": "Both sides accepted the preliminary verdict; the FOR ratifier noted its own ballot was a tie and that the tiebreak is consistent with the recorded ballots."
+  },
+  "artifacts": {
+    "session": "../../../sessions/succession-designation/ (config.json, state.json)",
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md"
+  }
+}
