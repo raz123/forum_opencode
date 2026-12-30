@@ -599,7 +599,11 @@ func cmdRun(args []string) error {
 		return err
 	}
 	engine := eng()
-	runner, err := agents.NewRunner(engine, cfg, nil)
+	reviewer, err := agents.BuildReviewer(cfg)
+	if err != nil {
+		return err
+	}
+	runner, err := agents.NewRunner(engine, cfg, reviewer)
 	if err != nil {
 		return err
 	}
@@ -731,7 +735,11 @@ func cmdServe(args []string) error {
 		if err != nil {
 			return err
 		}
-		runner, err = agents.NewRunner(engine, cfg, nil)
+		reviewer, err := agents.BuildReviewer(cfg)
+		if err != nil {
+			return err
+		}
+		runner, err = agents.NewRunner(engine, cfg, reviewer)
 		if err != nil {
 			return err
 		}

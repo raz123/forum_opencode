@@ -1,6 +1,7 @@
 {
   "FOR": {
     "provider": "command",
+    "model": "opencode/deepseek-v4.1-flash-free",
     "command": [
       "python3",
       "scripts/opencode_agent.py",
@@ -13,6 +14,7 @@
   },
   "AGAINST": {
     "provider": "command",
+    "model": "opencode/muse-ember-1.1-free",
     "command": [
       "python3",
       "scripts/opencode_agent.py",
@@ -22,5 +24,18 @@
       "AGAINST"
     ],
     "timeout_seconds": 360
+  },
+  "REVIEWER": {
+    "provider": "command",
+    "model": "opencode/nemotron-3.5-lightning-free",
+    "command": [
+      "python3",
+      "scripts/opencode_agent.py",
+      "--model",
+      "opencode/nemotron-3.5-lightning-free",
+      "--timeout",
+      "300"
+    ],
+    "timeout_seconds": 330
   }
 }

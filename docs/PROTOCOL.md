@@ -139,6 +139,44 @@ Review input:
 - The ledger summary keeps unsupported/unreviewed claims visibly unverified so
   they are not presented as established fact.
 
+### Command reviewer packet
+
+The automated runner accepts an optional neutral `REVIEWER` in the agents
+configuration. For each pending ledger entry it writes this packet to the
+reviewer command's stdin:
+
+```json
+{
+  "protocol_version": "1.0",
+  "kind": "evidence_review",
+  "entry": { "id": "FOR-R01-E01", "round": 1, "side": "FOR", "claim": "…", "source": "…", "evidence_type": "…", "review": null },
+  "instructions": "You are the neutral evidence reviewer…"
+}
+```
+
+and reads one review object from stdout:
+
+```json
+{
+  "claim_id": "FOR-R01-E01",
+  "outcome": "inconclusive",
+  "source": "Immanuel Kant, Groundwork of the Metaphysics of Morals (1785), Ak. 4:428-429.",
+  "note": "The attribution matches the work, but the exact page reference was not independently checked.",
+  "reviewer": "reviewer:opencode/nemotron-3.5-lightning-free"
+}
+```
+
+- `outcome` must be one of the four ledger outcomes. The reviewer must be
+  independent: `BuildReviewer` refuses a command identical to a debater's
+  command or a declared model equal to a debater's model, and the engine
+  rejects reviewer names `FOR`/`AGAINST`. The reference bridge fixes
+  `reviewer` to `reviewer:<model>` and auto-fills `claim_id`/`source`.
+- A reviewer without web access should answer `inconclusive` for page-level,
+  edition or grading details it cannot confirm, and `unreviewed` when it
+  cannot assess the entry at all. A reviewer failure aborts the review pass
+  without committing any review, so the pass can be retried.
+- Absent a `REVIEWER` configuration the runner keeps `UnreviewedReviewer`.
+
 ## 5. Independent ballot
 
 Sent only in `BALLOT` (after evidence finalization). A ballot packet contains

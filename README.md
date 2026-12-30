@@ -228,6 +228,40 @@ every entry as `unreviewed` with an explanation, because the runner performs
 no external verification. A custom neutral `agents.Reviewer` can be supplied
 by embedding the runner; automated review never fabricates support.
 
+### Neutral reviewer command (`REVIEWER`)
+
+An agents config may include an optional `REVIEWER` section, used by both
+`forum run` and `forum serve`:
+
+```json
+"REVIEWER": {
+  "provider": "command",
+  "model": "opencode/nemotron-3.5-lightning-free",
+  "command": ["python3", "scripts/opencode_agent.py", "--model", "opencode/nemotron-3.5-lightning-free", "--timeout", "300"],
+  "timeout_seconds": 330
+}
+```
+
+For every pending evidence entry the runner writes one `evidence_review`
+packet (`protocol_version`, `kind`, `entry`, `instructions`) to the command's
+stdin and reads one review object (`claim_id`, `outcome`, `source`, `note`,
+`reviewer`) from stdout. `scripts/opencode_agent.py` handles this packet
+kind too: its reviewer prompt is deliberately conservative, tells the model
+it has no web access and must not use tools, prefers `inconclusive` or
+`unreviewed` when it cannot verify a detail, and the bridge fixes the
+`reviewer` label to `reviewer:<model>` so a model cannot mislabel who
+reviewed. `BuildReviewer` rejects a reviewer command identical to either
+debater's command, and a declared reviewer model equal to a debater's
+declared model; the engine still rejects reviews attributed to `FOR`/`AGAINST`.
+If the reviewer fails part-way, no review is committed (the ledger stays
+pending). Without a `REVIEWER` section the honest `UnreviewedReviewer`
+remains in use.
+
+A model reviewer is only as reliable as its own knowledge: closed-book
+verdicts about exact pages, editions, hadith gradings or quotations are
+uncertain, which is why the prompt routes those to `inconclusive`. It is not
+a substitute for a human or retrieval-backed check.
+
 ## CLI reference
 
 Global option: `--sessions DIR` (or `FORUM_SESSIONS`, default `./sessions`).

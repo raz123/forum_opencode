@@ -29,10 +29,14 @@ type ProviderConfig struct {
 	Command        []string `json:"command,omitempty"`
 }
 
-// AgentsConfig maps the two debating sides to provider configurations.
+// AgentsConfig maps the two debating sides to provider configurations. The
+// optional REVIEWER section configures the neutral evidence reviewer used by
+// the automated runner; when it is absent the runner falls back to
+// UnreviewedReviewer.
 type AgentsConfig struct {
-	FOR     ProviderConfig `json:"FOR"`
-	AGAINST ProviderConfig `json:"AGAINST"`
+	FOR      ProviderConfig  `json:"FOR"`
+	AGAINST  ProviderConfig  `json:"AGAINST"`
+	Reviewer *ProviderConfig `json:"REVIEWER,omitempty"`
 }
 
 // LoadAgentsConfig reads an agents.json file.

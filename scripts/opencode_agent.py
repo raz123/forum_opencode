@@ -135,10 +135,12 @@ def validate(packet, obj):
     """Return list of human-readable problems; empty means locally valid."""
     kind = packet.get("kind")
     errs = []
-    if obj.get("protocol_version") != "1.0":
-        errs.append('protocol_version must be "1.0"')
-    if obj.get("session_id") != packet.get("session_id"):
-        errs.append(f'session_id must be "{packet.get("session_id")}"')
+    if kind != "evidence_review":
+        # Review responses are evidence.Review documents, not agent payloads.
+        if obj.get("protocol_version") != "1.0":
+            errs.append('protocol_version must be "1.0"')
+        if obj.get("session_id") != packet.get("session_id"):
+            errs.append(f'session_id must be "{packet.get("session_id")}"')
 
     if kind == "round":
         if obj.get("side") != packet.get("side"):
@@ -207,6 +209,18 @@ def validate(packet, obj):
             errs.append("explanation must be a string")
         elif obj.get("accept") is False and not expl.strip():
             errs.append("explanation is required when accept is false")
+    elif kind == "evidence_review":
+        entry = packet.get("entry") or {}
+        cid = obj.get("claim_id")
+        if cid not in (None, "", entry.get("id")):
+            errs.append(f'claim_id must be "{entry.get("id")}" when present')
+        if obj.get("outcome") not in ("supports", "contradicts", "inconclusive", "unreviewed"):
+            errs.append('outcome must be "supports", "contradicts", "inconclusive" or "unreviewed"')
+        note = obj.get("note")
+        if not isinstance(note, str) or not note.strip():
+            errs.append("note must be a non-empty string saying what was checked and what was not")
+        if "source" in obj and not isinstance(obj["source"], str):
+            errs.append("source must be a string")
     else:
         errs.append(f"unknown packet kind {kind!r}")
     return errs
@@ -222,6 +236,8 @@ def choose_candidate(candidates, packet):
         identity |= {"scores", "vote", "evaluator"}
     elif packet.get("kind") == "ratification":
         identity |= {"accept", "side"}
+    elif packet.get("kind") == "evidence_review":
+        identity |= {"outcome", "note"}
     ordered = sorted(
         candidates,
         key=lambda o: (len(identity & set(o.keys())), len(json.dumps(o))),
@@ -236,7 +252,38 @@ def choose_candidate(candidates, packet):
     return best, best_errs or ["no JSON object found in model response"]
 
 
+def build_review_prompt(packet, model, failure_note=None, previous=None):
+    entry = packet.get("entry") or {}
+    instructions = f"""You are the neutral evidence reviewer for a Forum debate (protocol 1.0), running on model {model}.
+You are independent of the FOR and AGAINST debating agents and took no part in the debate.
+You have no web access and must not use tools, read or write files, or run commands. Rely only on your own knowledge and be conservative.
+
+Decide whether the cited source actually supports the evidence entry's claim as stated, and whether the citation details are accurate to the best of your knowledge.
+Outcomes:
+- supports: the claim is a fair, accurate statement of what the cited source says, and the citation correctly identifies it.
+- contradicts: the source does not say this, the claim misstates it, or the citation is demonstrably wrong (wrong work, author, verse, hadith, grading).
+- inconclusive: you cannot reliably verify the claim or citation from your knowledge (for example exact page, edition, hadith number/grading, or you are genuinely unsure).
+- unreviewed: you cannot assess it at all.
+If you could not check page numbers, edition details, hadith gradings or exact quotations, say so in "note" and prefer inconclusive unless the core attribution is a well-known fact you are confident about. Never invent a verification you did not perform. Keep "note" to one to four sentences: what you could check, what you found, and what remains unverified. Echo the entry's source reference in "source". Set "reviewer" to "reviewer:{model}".
+Your ENTIRE final answer must be one valid JSON object with this exact shape (no markdown fences, no prose before or after):
+{{"claim_id": "<entry id>", "outcome": "supports|contradicts|inconclusive|unreviewed", "source": "<reference checked>", "note": "<what was checked, found and not verified>", "reviewer": "reviewer:{model}"}}
+"""
+    if failure_note:
+        instructions += f"""
+Your previous reply could not be accepted: {failure_note}
+Here was your previous reply:
+---
+{previous[:4000]}
+---
+Return a corrected single JSON object only.
+"""
+    instructions += "\nEVIDENCE ENTRY TO REVIEW:\n" + json.dumps(entry, indent=2, ensure_ascii=False) + "\n"
+    return instructions
+
+
 def build_prompt(packet, side, model, failure_note=None, previous=None):
+    if packet.get("kind") == "evidence_review":
+        return build_review_prompt(packet, model, failure_note, previous)
     role = {
         "FOR": "You are the FOR agent (counsel defending the motion).",
         "AGAINST": "You are the AGAINST agent (counsel challenging the motion).",
@@ -316,10 +363,13 @@ def main():
         sys.exit(2)
     packet = json.loads(raw_packet[start:])
     kind = packet.get("kind")
-    side = args.side or packet.get("side") or packet.get("evaluator")
-    if side not in ("FOR", "AGAINST"):
-        print("cannot determine side from packet", file=sys.stderr)
-        sys.exit(2)
+    if kind == "evidence_review":
+        side = "REVIEWER"
+    else:
+        side = args.side or packet.get("side") or packet.get("evaluator")
+        if side not in ("FOR", "AGAINST"):
+            print("cannot determine side from packet", file=sys.stderr)
+            sys.exit(2)
 
     log_dir = os.environ.get("FORUM_AGENT_LOG_DIR", "")
     attempts = []
@@ -345,6 +395,15 @@ def main():
         obj, errs = choose_candidate(candidates, packet)
         attempts.append({"attempt": attempt, "raw_text": text, "parsed": obj, "errors": errs})
         if obj is not None and not errs:
+            if kind == "evidence_review":
+                entry = packet.get("entry") or {}
+                # Reviewer identity, claim id and source echo are fixed by the
+                # bridge so a model cannot mislabel who performed the review.
+                obj["claim_id"] = entry.get("id")
+                obj["reviewer"] = f"reviewer:{args.model}"
+                if not str(obj.get("source", "")).strip():
+                    obj["source"] = entry.get("source", "")
+                obj["note"] = str(obj["note"]).strip()
             write_log(log_dir, packet, side, args.model, attempts)
             log(f"{side} {kind} ok on attempt {attempt} ({args.model})")
             print(json.dumps(obj, ensure_ascii=False))
