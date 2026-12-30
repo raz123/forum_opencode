@@ -1,0 +1,34 @@
+{
+  "protocol_version": "1.0",
+  "session_id": "reason-moral-truths-rematch",
+  "motion": "Reason can independently establish moral truths without divine revelation.",
+  "scope": "Whether unaided human reason — philosophical argument, logic, and moral reflection — can establish substantive moral truths independently of any claimed divine revelation. The debate concerns the epistemic justification of moral truths, not whether religion helps people behave morally, and not whether revelation could serve as an additional source of knowledge. The question is whether reason can do so on its own.",
+  "definitions": [
+    "Reason: the human capacity for logical inference, conceptual analysis, argument, and reflection on experience and principles, without relying on revelation as a premise.",
+    "Moral truth: a substantive normative claim that is objectively or universally valid and binding (for example, that torturing innocents for fun is wrong), not merely an expression of personal or cultural preference.",
+    "Divine revelation: purported communication of truths from God or a divine source, received through scripture, prophecy, or religious authority."
+  ],
+  "for_position": "Affirms that unaided reason can independently establish substantive moral truths; defends the motion.",
+  "against_position": "Denies that unaided reason can independently establish substantive moral truths; challenges the motion.",
+  "max_rounds": 5,
+  "rubric": "logical",
+  "weights": {
+    "evidence": 0.1,
+    "logic": 0.6,
+    "rebuttal": 0.2,
+    "intellectual_honesty": 0.1
+  },
+  "special_instructions": "This is a fresh 5-round rematch of the live Go-engine debate reason-moral-truths-live, run on the same motion, scope and definitions with a different pair of agents. It is not a continuation of that session and not a reconstruction of historical Debate 05. Agents may cite philosophical works, arguments, and thought experiments as evidence, clearly labelled as such; they must not fabricate sources or empirical findings. Because no independent fact-checker is available in this run, the neutral evidence gate will mark unverified items as unreviewed rather than supports. Evaluate the debate on its argumentative merits. In rounds after the first, respond directly to the opponent previous-round argument. Early termination (request_end) is allowed only from round 2 and requires both sides to request it in the same round.",
+  "agents": {
+    "AGAINST": {
+      "provider": "opencode-command",
+      "model": "opencode/nemotron-3.5-lightning-free"
+    },
+    "FOR": {
+      "provider": "opencode-command",
+      "model": "opencode/flint-v1.1-free"
+    }
+  },
+  "created_at": "2026-12-30T06:30:38Z",
+  "config_hash": "27efdd748455f92dae40bcd1b72409eaed756f690ad63dffbb9c7f6529d3af93"
+}

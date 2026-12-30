@@ -1,0 +1,86 @@
+{
+  "schema_version": "forum-live-debate-1",
+  "id": "live-reason-moral-truths-rematch",
+  "session_id": "reason-moral-truths-rematch",
+  "motion": "Reason can independently establish moral truths without divine revelation.",
+  "status": "completed",
+  "relationship_to_history": "A fresh 5-round rematch of live session reason-moral-truths-live, on the same motion, scope and definitions with a different pair of models. It is NOT historical Debate 05, which remains continuation_pending_missing_source_state, and it is not a continuation of the first live session.",
+  "started_at": "2026-12-30T06:30:38Z",
+  "completed_at": "2026-12-30T06:56:44Z",
+  "engine": {
+    "implementation": "github.com/raz123/forum_opencode (Go)",
+    "protocol_version": "1.0",
+    "config_hash": "27efdd748455f92dae40bcd1b72409eaed756f690ad63dffbb9c7f6529d3af93",
+    "max_rounds": 5,
+    "rubric": "logical",
+    "weights": {"evidence": 0.1, "logic": 0.6, "rebuttal": 0.2, "intellectual_honesty": 0.1},
+    "early_termination": "not requested by either side; closed at max_rounds"
+  },
+  "agents": {
+    "transport": "provider=command via scripts/opencode_agent.py (local OpenCode CLI, opencode/*-free models); each agent runs in an empty scratch directory and is told not to use tools",
+    "rounds_and_ballots": {"FOR": "opencode/flint-v1.1-free", "AGAINST": "opencode/nemotron-3.5-lightning-free"},
+    "ratification": {"FOR": "opencode/flint-v1.1-free", "AGAINST": "opencode/nemotron-3.5-lightning-free"},
+    "substitutions": "none during this session; the original models from reason-moral-truths-live (deepseek-v4.1-flash-free, muse-ember-1.1-free) were still quota-blocked",
+    "automated_evidence_reviewer": "agents.UnreviewedReviewer (default; no external verification performed)"
+  },
+  "rounds": [
+    {"round": 1, "evidence": {"FOR": 3, "AGAINST": 2}},
+    {"round": 2, "evidence": {"FOR": 4, "AGAINST": 3}},
+    {"round": 3, "evidence": {"FOR": 6, "AGAINST": 3}},
+    {"round": 4, "evidence": {"FOR": 5, "AGAINST": 3}},
+    {"round": 5, "evidence": {"FOR": 4, "AGAINST": 3}}
+  ],
+  "evidence_ledger": {
+    "entries": 36,
+    "finalized": true,
+    "outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 36},
+    "note": "All 36 entries (philosophical works and arguments cited by the agents) were marked unreviewed by the default reviewer. No citation was independently verified and none is treated as established fact."
+  },
+  "ballots": {
+    "FOR_evaluator": {
+      "model": "opencode/flint-v1.1-free",
+      "vote": "FOR",
+      "normalized_scores": {"FOR": 62.0, "AGAINST": 49.0},
+      "criteria": {
+        "FOR": {"evidence": 3, "logic": 6, "rebuttal": 8, "intellectual_honesty": 7},
+        "AGAINST": {"evidence": 2, "logic": 5, "rebuttal": 5, "intellectual_honesty": 7}
+      }
+    },
+    "AGAINST_evaluator": {
+      "model": "opencode/nemotron-3.5-lightning-free",
+      "vote": "AGAINST",
+      "normalized_scores": {"FOR": 53.0, "AGAINST": 67.0},
+      "criteria": {
+        "FOR": {"evidence": 6, "logic": 5, "rebuttal": 5, "intellectual_honesty": 7},
+        "AGAINST": {"evidence": 6, "logic": 7, "rebuttal": 6, "intellectual_honesty": 7}
+      }
+    },
+    "note": "Each evaluator voted for its own assigned side, producing a split 1-1 vote."
+  },
+  "preliminary_verdict": {
+    "average_scores": {"FOR": 57.5, "AGAINST": 58.0},
+    "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+    "vote_status": "split",
+    "score_leader": "AGAINST",
+    "winner": "AGAINST",
+    "basis": "average_scores_tiebreak",
+    "dissent": ["FOR"],
+    "note": "Split vote resolved by higher average weighted score; a 0.50-point margin on a 0-100 scale. This is a score tiebreak, not consensus. The dissenting evaluator is the FOR-side evaluator, whose ballot voted FOR."
+  },
+  "ratification": {
+    "FOR": {"accept": false, "model": "opencode/flint-v1.1-free"},
+    "AGAINST": {"accept": true, "model": "opencode/nemotron-3.5-lightning-free"},
+    "outcome": "ONE_SIDED_RATIFICATION"
+  },
+  "comparison_with_first_live_run": {
+    "first": {"session": "reason-moral-truths-live", "rounds": 3, "winner": "AGAINST", "basis": "average_scores_tiebreak", "average_scores": {"FOR": 71.5, "AGAINST": 74.5}, "vote_status": "split", "ratification": "FOR accepted, AGAINST rejected"},
+    "rematch": {"session": "reason-moral-truths-rematch", "rounds": 5, "winner": "AGAINST", "basis": "average_scores_tiebreak", "average_scores": {"FOR": 57.5, "AGAINST": 58.0}, "vote_status": "split", "ratification": "FOR rejected, AGAINST accepted"},
+    "note": "Same winner and same split-vote tiebreak basis in both, with different models, a different number of rounds and a much narrower margin (0.50 vs 3.00). Scores are not comparable across different evaluator models."
+  },
+  "artifacts": {
+    "session": "../../sessions/reason-moral-truths-rematch/ (config.json, state.json)",
+    "transcript_markdown": "transcript.md",
+    "export_json": "export.json",
+    "provenance": "provenance.md"
+  }
+}

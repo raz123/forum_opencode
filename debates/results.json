@@ -67,6 +67,27 @@
       "record": "live-reason-moral-truths/record.json",
       "transcript": "live-reason-moral-truths/transcript.md",
       "provenance": "live-reason-moral-truths/provenance.md"
+    },
+    {
+      "id": "live-reason-moral-truths-rematch",
+      "session_id": "reason-moral-truths-rematch",
+      "motion": "Reason can independently establish moral truths without divine revelation.",
+      "status": "completed",
+      "relationship_to_previous": "fresh 5-round rematch of reason-moral-truths-live with different models; not a continuation of it and not Debate 05",
+      "models": {"FOR": "opencode/flint-v1.1-free", "AGAINST": "opencode/nemotron-3.5-lightning-free"},
+      "rounds": 5,
+      "rubric": "logical",
+      "vote_status": "split",
+      "votes": {"FOR": 1, "AGAINST": 1, "TIE": 0},
+      "average_scores": {"FOR": 57.5, "AGAINST": 58.0},
+      "winner": "AGAINST",
+      "basis": "average_scores_tiebreak",
+      "ratification_outcome": "ONE_SIDED_RATIFICATION",
+      "evidence_entries": 36,
+      "evidence_reviewed_outcomes": {"supports": 0, "contradicts": 0, "inconclusive": 0, "unreviewed": 36},
+      "record": "live-reason-moral-truths-rematch/record.json",
+      "transcript": "live-reason-moral-truths-rematch/transcript.md",
+      "provenance": "live-reason-moral-truths-rematch/provenance.md"
     }
   ]
 }

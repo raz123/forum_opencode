@@ -40,13 +40,14 @@ demonstration — not a historical debate — and its evidence uses non-external
 `mock://` sources reviewed honestly as `unreviewed`. Its outcome shows the
 split-vote/tiebreak and one-sided-ratification paths.
 
-## Live debate (Go engine, real models)
+## Live debates (Go engine, real models)
 
-[`live-reason-moral-truths/`](live-reason-moral-truths/) is a new, completed
-3-round debate run through the Go engine with real language models on the
-motion "Reason can independently establish moral truths without divine
-revelation." — the same wording as historical Debate 05, but **not** Debate 05
-and no continuation of it. Debate 05 remains missing-source above.
+Two new, completed debates run through the Go engine with real language
+models on the motion "Reason can independently establish moral truths without
+divine revelation." — the same wording as historical Debate 05, but **not**
+Debate 05 and no continuation of it. Debate 05 remains missing-source above.
+
+### First run: `live-reason-moral-truths` (3 rounds)
 
 - Session state: `sessions/reason-moral-truths-live/`
 - Winner **AGAINST**, `average_scores_tiebreak`, average scores 74.50–71.50,
@@ -62,6 +63,28 @@ Files: [`record.json`](live-reason-moral-truths/record.json),
 [`transcript.md`](live-reason-moral-truths/transcript.md),
 [`export.json`](live-reason-moral-truths/export.json),
 [`provenance.md`](live-reason-moral-truths/provenance.md).
+
+### Rematch: `live-reason-moral-truths-rematch` (5 rounds)
+
+[`live-reason-moral-truths-rematch/`](live-reason-moral-truths-rematch/) is a
+fresh 5-round rematch of the first run (same motion, scope and definitions;
+different models; not a continuation of the first session).
+
+- Session state: `sessions/reason-moral-truths-rematch/`
+- Winner **AGAINST**, `average_scores_tiebreak`, average scores 58.00–57.50
+  (margin 0.50), vote `split` 1–1 (each evaluator voted its own side)
+- Ratification: FOR rejected, AGAINST accepted → `ONE_SIDED_RATIFICATION`
+- 36 evidence entries, all `unreviewed` by the default automated reviewer
+- Models: `opencode/flint-v1.1-free` (FOR) and
+  `opencode/nemotron-3.5-lightning-free` (AGAINST) for every phase; the
+  first ballot attempt exceeded the bridge's 300 s default timeout and
+  committed nothing, and was resumed from `BALLOT` with a 600 s timeout. See
+  [`provenance.md`](live-reason-moral-truths-rematch/provenance.md).
+
+Files: [`record.json`](live-reason-moral-truths-rematch/record.json),
+[`transcript.md`](live-reason-moral-truths-rematch/transcript.md),
+[`export.json`](live-reason-moral-truths-rematch/export.json),
+[`provenance.md`](live-reason-moral-truths-rematch/provenance.md).
 
 ## Importing an original session later
 

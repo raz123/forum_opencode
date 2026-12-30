@@ -68,8 +68,9 @@ internal/dashboard/      HTTP API and embedded static dashboard handler
 web/                     index.html, dashboard.js, styles.css (plain HTML/JS/CSS, embedded with go:embed)
 scripts/opencode_agent.py    command-provider bridge between Forum packets and the local OpenCode CLI
 sessions/demo-offline/   generated offline demo session (config.json + state.json)
-sessions/reason-moral-truths-live/  live 3-round debate run with real models (complete)
-debates/                 historical records (02–05), live debate exports (live-reason-moral-truths/), results.json
+sessions/reason-moral-truths-live/     live 3-round debate with real models
+sessions/reason-moral-truths-rematch/  live 5-round rematch with a different model pair
+debates/                 historical records (02–05), live debate exports, results.json
 docs/                    PROTOCOL.md (wire protocol), MIGRATION_ASSESSMENT.md (discovery + migration plan)
 tests/                   end-to-end CLI/HTTP tests and synthetic legacy fixture
 agents.mock.json         offline deterministic mock agents (demo, tests)
@@ -78,19 +79,26 @@ agents.command.example.json  external command/stdin-stdout agent example
 agents.opencode.example.json command-provider example using scripts/opencode_agent.py
 ```
 
-### Live debate run
+### Live debate runs
 
-`sessions/reason-moral-truths-live/` is a completed 3-round debate on
-"Reason can independently establish moral truths without divine revelation."
-(rounds, evidence review, ballots, verdict and ratification), driven by real
-models through `scripts/opencode_agent.py`. Verdict: **AGAINST** on
-`average_scores_tiebreak` (71.50–74.50) from a split 1–1 vote; ratification
-FOR accepted / AGAINST rejected → **ONE_SIDED_RATIFICATION**. All 28 cited
-sources were marked `unreviewed` by the default reviewer, and the two
-ratification answers came from substitute quota-available models. It is *not*
-a continuation of historical Debate 05. Full details and caveats:
-[`debates/live-reason-moral-truths/provenance.md`](debates/live-reason-moral-truths/provenance.md)
-and [`debates/live-reason-moral-truths/transcript.md`](debates/live-reason-moral-truths/transcript.md).
+Two completed debates on "Reason can independently establish moral truths
+without divine revelation.", driven by real models through
+`scripts/opencode_agent.py`. Both are new sessions, **not** a continuation of
+historical Debate 05:
+
+- `sessions/reason-moral-truths-live/` — 3 rounds; `deepseek-v4.1-flash-free`
+  vs `muse-ember-1.1-free`; **AGAINST** on `average_scores_tiebreak`
+  (71.50–74.50), split 1–1; FOR accepted / AGAINST rejected →
+  `ONE_SIDED_RATIFICATION`; 28 entries, all `unreviewed`; substitute models
+  gave the ratification answers after a free-tier quota cut-off.
+- `sessions/reason-moral-truths-rematch/` — fresh 5-round rematch;
+  `flint-v1.1-free` vs `nemotron-3.5-lightning-free`; **AGAINST** again on
+  `average_scores_tiebreak` (57.50–58.00), split 1–1; FOR rejected / AGAINST
+  accepted → `ONE_SIDED_RATIFICATION`; 36 entries, all `unreviewed`.
+
+Details, transcripts and caveats:
+[`debates/live-reason-moral-truths/`](debates/live-reason-moral-truths/provenance.md)
+and [`debates/live-reason-moral-truths-rematch/`](debates/live-reason-moral-truths-rematch/provenance.md).
 
 ## Lifecycle and invariants
 
@@ -364,6 +372,19 @@ for AGAINST) and submitted with `forum ratify`. Files:
 [`provenance.md`](debates/live-reason-moral-truths/provenance.md),
 [`transcript.md`](debates/live-reason-moral-truths/transcript.md),
 [`export.json`](debates/live-reason-moral-truths/export.json).
+
+A fresh **5-round rematch** (`sessions/reason-moral-truths-rematch/`, models
+`opencode/flint-v1.1-free` vs `opencode/nemotron-3.5-lightning-free`, same
+rubric, same motion/scope/definitions) reached the same winner and the same
+split-vote basis, much more narrowly: 57.50 FOR vs 58.00 AGAINST (margin
+0.50), FOR rejected and AGAINST accepted → `ONE_SIDED_RATIFICATION`, 36
+entries all `unreviewed`. Its first ballot attempt exceeded the bridge's
+300 s default timeout and committed nothing; the resumed run used a 600 s
+timeout. Files:
+[`record.json`](debates/live-reason-moral-truths-rematch/record.json),
+[`provenance.md`](debates/live-reason-moral-truths-rematch/provenance.md),
+[`transcript.md`](debates/live-reason-moral-truths-rematch/transcript.md),
+[`export.json`](debates/live-reason-moral-truths-rematch/export.json).
 
 ## Testing
 
