@@ -35,7 +35,7 @@ engine, and the live debate's exported transcript.
 ## Demo debate
 
 `sessions/demo-offline/` was produced end-to-end by the Go engine using the
-deterministic offline `mock` agents (`forum demo`). It is an engine
+deterministic offline `mock` agents (`forumctl demo`). It is an engine
 demonstration — not a historical debate — and its evidence uses non-external
 `mock://` sources reviewed honestly as `unreviewed`. Its outcome shows the
 split-vote/tiebreak and one-sided-ratification paths.
@@ -92,7 +92,7 @@ If the original Python session files become available, import them without
 touching the originals:
 
 ```bash
-forum --sessions sessions import-legacy /path/to/legacy-session.json --id debate-05
+forumctl --sessions sessions import-legacy /path/to/legacy-session.json --id debate-05
 ```
 
 The importer preserves unknown fields and rejects conflicting frozen config

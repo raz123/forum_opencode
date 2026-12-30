@@ -897,7 +897,7 @@ func TestCLIServeDashboardSmoke(t *testing.T) {
 	case <-time.After(8 * time.Second):
 		t.Fatalf("server did not shut down within 8s\nstderr:\n%s", errBuf.String())
 	}
-	if !strings.Contains(errBuf.String(), "forum dashboard listening") {
+	if !strings.Contains(errBuf.String(), "forumctl dashboard listening") {
 		t.Errorf("server logs missing listening message:\n%s", errBuf.String())
 	}
 }

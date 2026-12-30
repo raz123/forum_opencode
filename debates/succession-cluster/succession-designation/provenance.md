@@ -23,7 +23,7 @@ rubric); not a reconstruction of any historical session.
   nothing (state stayed in `RATIFICATION` with both ballots and the verdict
   intact). Both answers were then produced by OpenCode Go models through the
   same bridge — FOR: `opencode-go/deepseek-v4.1-flash`, AGAINST:
-  `opencode-go/muse-ember-1.1` — and submitted by resuming `forum run`.
+  `opencode-go/muse-ember-1.1` — and submitted by resuming `forumctl run`.
 
 ## Result
 

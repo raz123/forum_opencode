@@ -24,7 +24,7 @@ ratification, and a browser dashboard for manual control.
 > ledger, ballots, verdict and ratification. See
 > [`docs/MIGRATION_ASSESSMENT.md`](docs/MIGRATION_ASSESSMENT.md) and
 > [`debates/README.md`](debates/README.md). A later import of real legacy
-> session JSON is supported losslessly with `forum import-legacy`.
+> session JSON is supported losslessly with `forumctl import-legacy`.
 
 ## Quick start
 
@@ -32,20 +32,20 @@ Requires Go 1.24 or newer.
 
 ```bash
 # Build
-go build -o bin/forum ./cmd/forum
+go build -o bin/forumctl ./cmd/forum
 
 # Run the bundled offline demo if sessions/demo-offline is absent
-./bin/forum demo
+./bin/forumctl demo
 
 # Start the dashboard (manual control, no external calls)
-./bin/forum serve --addr :8080
+./bin/forumctl serve --addr :8080
 
 # Or allow automated runs from the dashboard using deterministic mock agents
-./bin/forum serve --addr :8080 --agents agents.mock.json
+./bin/forumctl serve --addr :8080 --agents agents.mock.json
 ```
 
 Open <http://localhost:8080>. The checked-in `sessions/demo-offline/` session
-was produced by `forum demo`; it is an engine demonstration with illustrative
+was produced by `forumctl demo`; it is an engine demonstration with illustrative
 `mock://` evidence, not a historical debate.
 
 Run the test suite:
@@ -59,7 +59,7 @@ go vet ./...
 ## Repository layout
 
 ```
-cmd/forum/main.go        single executable: manual CLI, runner, demo, import/export, serve
+cmd/forum/main.go        builds the `forumctl` executable: manual CLI, runner, demo, import/export, serve
 internal/debate/         state machine, validation, scoring, verdict, persistence, export, legacy import
 internal/evidence/       evidence ledger and neutral review rules
 internal/agents/         Agent/Reviewer interfaces, mock/OpenAI/Anthropic/command adapters, concurrent runner
@@ -231,7 +231,7 @@ by embedding the runner; automated review never fabricates support.
 ### Neutral reviewer command (`REVIEWER`)
 
 An agents config may include an optional `REVIEWER` section, used by both
-`forum run` and `forum serve`:
+`forumctl run` and `forumctl serve`:
 
 ```json
 "REVIEWER": {
@@ -268,30 +268,30 @@ Global option: `--sessions DIR` (or `FORUM_SESSIONS`, default `./sessions`).
 Flags may appear before or after positional arguments.
 
 ```bash
-forum demo [--id demo-offline] [--rounds 2] [--rubric balanced] [--motion TEXT]
-forum create --id ID --motion TEXT [--scope TEXT] [--defs "a;b"]
+forumctl demo [--id demo-offline] [--rounds 2] [--rubric balanced] [--motion TEXT]
+forumctl create --id ID --motion TEXT [--scope TEXT] [--defs "a;b"]
              [--for-position TEXT] [--against-position TEXT] [--rounds N]
              [--rubric balanced|logical] [--instructions TEXT]
-forum list [--json]
-forum status ID [--json] [--side FOR|AGAINST]
-forum advance ID
-forum submit ID [--file FILE] [--side FOR|AGAINST]     # payload from file or stdin
-forum packet ID --side FOR|AGAINST                     # print current round/ballot/ratification packet
-forum review ID --claim-id CID --outcome supports|contradicts|inconclusive|unreviewed \
+forumctl list [--json]
+forumctl status ID [--json] [--side FOR|AGAINST]
+forumctl advance ID
+forumctl submit ID [--file FILE] [--side FOR|AGAINST]     # payload from file or stdin
+forumctl packet ID --side FOR|AGAINST                     # print current round/ballot/ratification packet
+forumctl review ID --claim-id CID --outcome supports|contradicts|inconclusive|unreviewed \
                 --source REF --note TEXT [--reviewer operator]
-forum finalize-evidence ID
-forum ballot ID [--file FILE]
-forum ratify ID [--file FILE]
-forum run ID --agents agents.json                      # run remaining phases automatically
-forum export ID [--format md|json] [--out FILE]
-forum import-legacy FILE --id NEW_ID                   # lossless import, original untouched
-forum serve [--addr :8080] [--agents agents.json]
+forumctl finalize-evidence ID
+forumctl ballot ID [--file FILE]
+forumctl ratify ID [--file FILE]
+forumctl run ID --agents agents.json                      # run remaining phases automatically
+forumctl export ID [--format md|json] [--out FILE]
+forumctl import-legacy FILE --id NEW_ID                   # lossless import, original untouched
+forumctl serve [--addr :8080] [--agents agents.json]
 ```
 
 Example manual flow:
 
 ```bash
-B=./bin/forum
+B=./bin/forumctl
 $B create --id sample --motion "Structured debate improves policy decisions." --rounds 2
 $B advance sample
 $B packet sample --side FOR
@@ -312,7 +312,7 @@ $B export sample --format json --out sample.json
 
 ## HTTP API and dashboard
 
-`forum serve` hosts the dashboard at `/` and a small JSON API under `/api`:
+`forumctl serve` hosts the dashboard at `/` and a small JSON API under `/api`:
 
 | Method | Path | Purpose |
 |--------|------|---------|
@@ -370,7 +370,7 @@ Legacy session documents (either `{"config": {...}, "state": {...}}` or flat)
 can be imported without modifying the source file:
 
 ```bash
-forum import-legacy /path/to/session.json --id debate-05
+forumctl import-legacy /path/to/session.json --id debate-05
 ```
 
 The import fills only missing protocol metadata, recomputes/validates the
@@ -401,7 +401,7 @@ The original models hit the OpenCode free-tier usage limit right after the
 ballots; the failed ratification call committed nothing, and both
 ratification answers were then produced by substitute models
 (`opencode/flint-v1.1-free` for FOR, `opencode/nemotron-3.5-lightning-free`
-for AGAINST) and submitted with `forum ratify`. Files:
+for AGAINST) and submitted with `forumctl ratify`. Files:
 [`record.json`](debates/live-reason-moral-truths/record.json),
 [`provenance.md`](debates/live-reason-moral-truths/provenance.md),
 [`transcript.md`](debates/live-reason-moral-truths/transcript.md),
@@ -439,7 +439,7 @@ timeout. Files:
   workflow and automated endpoints.
 - `tests` — builds the real binary and exercises manual CLI flow, early
   termination, automated mock run, demo, legacy import/resume, and a live
-  `forum serve` instance with exported files and graceful SIGINT shutdown.
+  `forumctl serve` instance with exported files and graceful SIGINT shutdown.
 
 ## Scope and limitations
 

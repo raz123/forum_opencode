@@ -1,6 +1,7 @@
 # Build artifacts
 /bin/
 /forum
+/forumctl
 *.exe
 *.test
 *.out

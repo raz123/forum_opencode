@@ -9,7 +9,7 @@ with the missing Python-era session. Debate 05 remains
 
 ## How it was run
 
-- Engine: this repository, `forum create` + `forum run --agents …`.
+- Engine: this repository, `forumctl create` + `forumctl run --agents …`.
 - Agents: provider `command` via [`../../scripts/opencode_agent.py`](../../scripts/opencode_agent.py),
   which feeds the protocol packet to the locally installed OpenCode CLI
   (`opencode run --archived --format json -m <model>`) in an empty scratch
@@ -45,7 +45,7 @@ returned `Free usage limit reached`. The ratification step failed as a pair;
 per the engine's atomic-pair rule no ratification was committed and the
 session stayed in `RATIFICATION` with the verdict intact. Quota-available
 models were probed, and the two that responded were used to produce the
-ratification answers, which were submitted with `forum ratify`. The
+ratification answers, which were submitted with `forumctl ratify`. The
 `config.agents` metadata still names the original models, so this file is the
 authoritative record of the substitution.
 

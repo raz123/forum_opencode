@@ -1,6 +1,6 @@
-// Command forum is the single executable for the Forum debate platform. It
-// provides manual CLI control, an HTTP dashboard, automated agent execution
-// and export/import tools.
+// Command forum builds the forumctl executable for the Forum debate
+// platform. It provides manual CLI control, an HTTP dashboard, automated
+// agent execution and export/import tools.
 package main
 
 import (
@@ -103,9 +103,9 @@ func main() {
 }
 
 func usage() {
-	fmt.Print(`forum — multi-agent debate and deliberation platform (Go)
+	fmt.Print(`forumctl — multi-agent debate and deliberation platform (Go)
 
-Usage: forum [--sessions DIR] <command> [flags]
+Usage: forumctl [--sessions DIR] <command> [flags]
 (Sessions directory defaults to $FORUM_SESSIONS or ./sessions)
 
 Manual control:
@@ -129,7 +129,7 @@ Records:
   export ID         Export transcript (md or json)
   import-legacy FILE --id ID    Import a historical session JSON losslessly
 
-Run "forum <command> -h" for command flags.
+Run "forumctl <command> -h" for command flags.
 `)
 }
 
@@ -757,7 +757,7 @@ func cmdServe(args []string) error {
 		defer cancel()
 		_ = srv.Shutdown(shutdownCtx)
 	}()
-	logger.Info("forum dashboard listening", "addr", *addr, "sessions", sessionsDir, "auto_run", runner != nil)
+	logger.Info("forumctl dashboard listening", "addr", *addr, "sessions", sessionsDir, "auto_run", runner != nil)
 	err := srv.ListenAndServe()
 	if errors.Is(err, http.ErrServerClosed) {
 		return nil

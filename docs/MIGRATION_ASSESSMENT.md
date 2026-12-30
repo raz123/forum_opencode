@@ -46,7 +46,7 @@ Because the original files were unavailable:
   explicitly says the state was not verified against original files. Nothing
   was recreated, overwritten, extended or manufactured. If original session
   files surface later, they are to be imported untouched with
-  `forum import-legacy <file> --id debate-05`.
+  `forumctl import-legacy <file> --id debate-05`.
 - **Compatibility layer** — `internal/debate/legacy.go` imports historical
   session JSON (`{config, state}` or flat) while preserving unknown top-level
   fields in both `config.json` and `state.json`, filling only missing
