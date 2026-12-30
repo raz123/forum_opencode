@@ -1,0 +1,12 @@
+{
+  "FOR": {
+    "provider": "command",
+    "command": ["./my-agent", "--side", "FOR"],
+    "timeout_seconds": 120
+  },
+  "AGAINST": {
+    "provider": "command",
+    "command": ["./my-agent", "--side", "AGAINST"],
+    "timeout_seconds": 120
+  }
+}

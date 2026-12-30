@@ -1,0 +1,24 @@
+{
+  "schema_version": "forum-history-1",
+  "debate_number": 4,
+  "id": "debate-04",
+  "motion": "Full automation of software quality assurance is ultimately achievable.",
+  "status": "completed",
+  "winner": "FOR",
+  "reported_average_scores": {
+    "FOR": 82.5,
+    "AGAINST": 77.5
+  },
+  "reported_average_scores_text": "82.5 versus 77.5",
+  "provenance": {
+    "source": "Master Project Handoff brief, section 20",
+    "original_session_files_available": false,
+    "original_transcript_available": false,
+    "note": "Reported outcome only. No original Python session file, transcript, ballot or evidence ledger was present in the migration environment, so nothing has been reconstructed or invented."
+  },
+  "transcript": null,
+  "evidence_ledger": null,
+  "ballots": null,
+  "verdict": null,
+  "ratification": null
+}

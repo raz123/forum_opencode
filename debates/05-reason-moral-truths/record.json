@@ -1,0 +1,51 @@
+{
+  "schema_version": "forum-history-1",
+  "debate_number": 5,
+  "id": "debate-05",
+  "motion": "Reason can independently establish moral truths without divine revelation.",
+  "status": "continuation_pending_missing_source_state",
+  "scope": [
+    "Whether sound human reason can establish at least some objective moral truths.",
+    "Independent epistemic access does not mean moral truths are ontologically independent of God.",
+    "Distinguish moral value, obligation, knowledge of specific divine commands, and accountability in the hereafter.",
+    "Do not claim that reason establishes all religious duties.",
+    "Do not claim that reason replaces revelation.",
+    "Represent Islamic philosophical and theological traditions accurately.",
+    "Include perspectives associated with Mu'tazilite rationalism and Ash'ari approaches without reducing either tradition to a caricature."
+  ],
+  "reported_positions": {
+    "FOR": {
+      "opening_argument": "Impartial reasoning can reveal at least some objective moral truths, such as the wrongness of gratuitous harm, without needing to consult revelation."
+    },
+    "AGAINST": {
+      "opening_challenge": "It is not enough to show that people reason about morality. The question is whether reason alone can establish an objectively binding moral truth without relying on an unproven moral premise."
+    }
+  },
+  "reported_opening_audit": {
+    "subject": "opening references",
+    "findings": [
+      "Scholarship accurately describes the Mu'tazilite position on rationally knowable moral values.",
+      "Scholarship accurately describes objections associated with al-Juwayni and al-Ghazali.",
+      "The historical sources establish what these thinkers argued, not which position is philosophically correct."
+    ]
+  },
+  "reported_state_at_handoff": {
+    "phase": "IN_PROGRESS",
+    "current_round": 2,
+    "round_1": "Opening arguments submitted; neutral audit checked the opening references.",
+    "round_2": "Reported as underway at the time of handoff. The brief instructed the new agent to inspect the actual original session files to confirm phase and last completed round.",
+    "verified_against_original_files": false
+  },
+  "transcript": null,
+  "evidence_ledger": null,
+  "ballots": null,
+  "verdict": null,
+  "ratification": null,
+  "provenance": {
+    "source": "Master Project Handoff brief, sections 20-22",
+    "original_session_files_available": false,
+    "original_transcript_available": false,
+    "preserved_original_files": [],
+    "note": "Discovery in this migration environment found no existing Python Forum repository and no Debate 05 session, transcript or evidence files on disk or on the GitHub account. Per the brief, Debate 05 was not recreated, overwritten, extended, or manufactured: no rounds, evidence, ballots or verdict have been added. This record captures only what the brief reported and marks the true session state as unavailable."
+  }
+}

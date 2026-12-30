@@ -1,0 +1,16 @@
+# Build artifacts
+/bin/
+/forum
+*.exe
+*.test
+*.out
+
+# Runtime artifacts inside tracked sessions
+sessions/*/.lock
+sessions/*/*.bak
+sessions/*/.*.tmp-*
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

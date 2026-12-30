@@ -1,0 +1,32 @@
+{
+  "protocol_version": "1.0",
+  "session_id": "demo-offline",
+  "motion": "Institutions should adopt structured multi-agent debate for consequential policy questions.",
+  "scope": "Offline demonstration of the Forum protocol using deterministic mock agents; no external research or real citations.",
+  "definitions": [
+    "Structured multi-agent debate: blind simultaneous rounds followed by neutral evidence review, independent ballots and explicit ratification."
+  ],
+  "for_position": "Defends the proposition.",
+  "against_position": "Challenges the proposition.",
+  "max_rounds": 2,
+  "rubric": "balanced",
+  "weights": {
+    "evidence": 0.4,
+    "logic": 0.3,
+    "rebuttal": 0.2,
+    "intellectual_honesty": 0.1
+  },
+  "special_instructions": "This is an offline engine demonstration. Mock evidence uses mock:// sources and is reviewed as unreviewed.",
+  "agents": {
+    "AGAINST": {
+      "provider": "mock",
+      "model": "offline-demo-v1"
+    },
+    "FOR": {
+      "provider": "mock",
+      "model": "offline-demo-v1"
+    }
+  },
+  "created_at": "2026-12-30T06:00:13Z",
+  "config_hash": "e85c38dabb3a5e7481cf78bd8c22274403b00607fd17a66f21c34974e9fc6deb"
+}

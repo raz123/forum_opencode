@@ -1,0 +1,8 @@
+{
+  "FOR": {
+    "provider": "mock"
+  },
+  "AGAINST": {
+    "provider": "mock"
+  }
+}

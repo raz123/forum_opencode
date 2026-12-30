@@ -1,0 +1,25 @@
+{
+  "schema_version": "forum-history-1",
+  "debate_number": 3,
+  "id": "debate-03",
+  "motion": "Should engineers be prohibited from deploying code on Fridays?",
+  "status": "completed",
+  "winner": "AGAINST",
+  "reported_average_scores": {
+    "FOR": 76,
+    "AGAINST": 82.5
+  },
+  "reported_average_scores_text": "82.5 versus 76",
+  "reported_average_scores_note": "The handoff brief reports the scores as '82.5 versus 76' without labelling the sides. Because AGAINST is the reported winner, 82.5 is recorded for AGAINST and 76 for FOR; the original ballots are not available to confirm the attribution.",
+  "provenance": {
+    "source": "Master Project Handoff brief, section 20",
+    "original_session_files_available": false,
+    "original_transcript_available": false,
+    "note": "Reported outcome only. No original Python session file, transcript, ballot or evidence ledger was present in the migration environment, so nothing has been reconstructed or invented."
+  },
+  "transcript": null,
+  "evidence_ledger": null,
+  "ballots": null,
+  "verdict": null,
+  "ratification": null
+}

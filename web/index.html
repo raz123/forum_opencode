@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forum — Multi-Agent Debate</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <div>
+        <h1>FORUM</h1>
+        <p>Structured multi-agent debate &amp; deliberation</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="toggle"><input type="checkbox" id="auto-refresh"> Auto-refresh</label>
+      <button type="button" id="refresh-btn" class="btn ghost">Refresh</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Sessions</h2>
+          <span id="session-count" class="count">0</span>
+        </div>
+        <p class="hint">Select a session to inspect, continue or resume it. Every step is persisted to disk.</p>
+        <ul id="session-list" class="session-list" aria-label="Debate sessions"></ul>
+      </section>
+
+      <details class="panel create-panel">
+        <summary>+ New debate</summary>
+        <form id="create-form" autocomplete="off">
+          <label>Session ID <span class="opt">(optional)</span>
+            <input name="session_id" type="text" placeholder="auto-generated if empty" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,80}">
+          </label>
+          <label>Motion <span class="req">*</span>
+            <textarea name="motion" rows="3" required placeholder="The proposition to debate"></textarea>
+          </label>
+          <label>Scope
+            <textarea name="scope" rows="2" placeholder="What is in and out of scope"></textarea>
+          </label>
+          <label>Definitions <span class="opt">(one per line)</span>
+            <textarea name="definitions" rows="2"></textarea>
+          </label>
+          <div class="two-col">
+            <label>FOR position
+              <input name="for_position" type="text" placeholder="Defends the proposition">
+            </label>
+            <label>AGAINST position
+              <input name="against_position" type="text" placeholder="Challenges the proposition">
+            </label>
+          </div>
+          <div class="two-col">
+            <label>Maximum rounds
+              <input name="max_rounds" type="number" min="1" max="10" value="10">
+            </label>
+            <label>Scoring rubric
+              <select name="rubric">
+                <option value="balanced">Balanced (evidence 40%)</option>
+                <option value="logical">Logical (logic 60%)</option>
+              </select>
+            </label>
+          </div>
+          <label>Special instructions
+            <textarea name="special_instructions" rows="2" placeholder="Optional instructions for both agents"></textarea>
+          </label>
+          <p id="create-error" class="form-error" hidden></p>
+          <button type="submit" class="btn primary full">Create debate</button>
+        </form>
+      </details>
+    </aside>
+
+    <main id="main" class="main">
+      <div class="empty">Loading sessions…</div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

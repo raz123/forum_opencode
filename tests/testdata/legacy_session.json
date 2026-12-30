@@ -1,0 +1,104 @@
+{
+  "_fixture_note": "Synthetic legacy-format fixture used by tests/integration_test.go to verify lossless legacy import. It is not a recovered historical debate.",
+  "origin": "legacy-fixture",
+  "config": {
+    "protocol_version": "1.0",
+    "session_id": "legacy-import-demo",
+    "motion": "Reason can independently establish moral truths without divine revelation.",
+    "scope": "Epistemic access to moral truths, not their ontological grounding.",
+    "definitions": [
+      "Reason: discursive rational inquiry available to any competent agent.",
+      "Moral truth: a proposition about right action that is objectively binding."
+    ],
+    "for_position": "Reason can establish some moral truths without appealing to revelation.",
+    "against_position": "Reason alone cannot establish moral truths without a revelatory premise.",
+    "max_rounds": 10,
+    "rubric": "balanced",
+    "special_instructions": "Represent Mu'tazilite and Ash'ari positions accurately.",
+    "legacy_created_by": "legacy-fixture",
+    "legacy_meta": {
+      "revision": 3,
+      "tags": ["legacy", "fixture"],
+      "source_format": "threaded-session-json"
+    }
+  },
+  "state": {
+    "protocol_version": "1.0",
+    "session_id": "legacy-import-demo",
+    "phase": "ROUND_02",
+    "current_round": 2,
+    "transcript": [
+      {
+        "round": 1,
+        "opened_at": "2026-12-20T10:00:00Z",
+        "closed_at": "2026-12-20T10:05:00Z",
+        "submissions": {
+          "FOR": {
+            "submission": {
+              "protocol_version": "1.0",
+              "session_id": "legacy-import-demo",
+              "round": 1,
+              "side": "FOR",
+              "argument": "Impartial reasoning can reveal some objective moral truths.",
+              "rebuttal": "",
+              "evidence": [],
+              "concessions": [],
+              "questions": [],
+              "uncertainties": [],
+              "request_end": false,
+              "improvements": []
+            },
+            "submitted_at": "2026-12-20T10:02:00Z"
+          },
+          "AGAINST": {
+            "submission": {
+              "protocol_version": "1.0",
+              "session_id": "legacy-import-demo",
+              "round": 1,
+              "side": "AGAINST",
+              "argument": "Reason alone relies on an unproven moral premise.",
+              "rebuttal": "",
+              "evidence": [],
+              "concessions": [],
+              "questions": [],
+              "uncertainties": [],
+              "request_end": false,
+              "improvements": []
+            },
+            "submitted_at": "2026-12-20T10:03:00Z"
+          }
+        }
+      },
+      {
+        "round": 2,
+        "opened_at": "2026-12-20T10:05:00Z",
+        "submissions": {}
+      }
+    ],
+    "evidence_ledger": {
+      "entries": [
+        {
+          "id": "FOR-R01-E01",
+          "session_id": "legacy-import-demo",
+          "round": 1,
+          "side": "FOR",
+          "claim": "Unverified legacy claim retained for review.",
+          "source": "https://example.org/legacy-fixture",
+          "evidence_type": "empirical",
+          "review": null
+        }
+      ],
+      "finalized": false
+    },
+    "ballots": {},
+    "ratifications": {},
+    "audit": [
+      {
+        "event": "legacy_import_origin",
+        "at": "2026-12-20T10:00:00Z"
+      }
+    ],
+    "legacy_state_version": 3,
+    "legacy_round_notes": ["opening references audited"]
+  }
+}
